@@ -82,7 +82,7 @@ export function DeckDetailActions({ deck }: DeckDetailActionsProps) {
         to={practiceHref}
         className="mb-2 flex w-full items-center justify-center rounded-lg border border-amber-300 py-3 text-sm font-medium text-amber-900 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-200 dark:hover:bg-amber-950"
       >
-        Practice
+        Learn
       </Link>
       <Link
         to={trainHref}
@@ -91,7 +91,7 @@ export function DeckDetailActions({ deck }: DeckDetailActionsProps) {
         Train
       </Link>
       <p className="mt-3 text-center text-xs leading-5 text-stone-500">
-        Practice shows the move and the idea. Train hides both.
+        Learn shows the move and its purpose. Train hides both until you use a hint.
       </p>
     </div>
   );

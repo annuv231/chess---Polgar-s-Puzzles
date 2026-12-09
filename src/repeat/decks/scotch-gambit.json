@@ -8,11 +8,13 @@
   ],
   "lines": [
     {
-      "id": "main",
-      "name": "Main line — 4...Bc5 5.c3",
+      "id": "line-01-5-qe7",
+      "name": "5...Qe7?",
+      "lineNumber": 1,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Qe7 6. O-O",
       "steps": [
         {
-          "id": "scotch-gambit:main:0",
+          "id": "scotch-gambit:line-01-5-qe7:0",
           "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
           "movesUci": [
             "e2e4"
@@ -21,10 +23,10 @@
             "e7e5"
           ],
           "san": "e4",
-          "comment": "Open game."
+          "comment": "Claim central space and open lines for the queen and bishop."
         },
         {
-          "id": "scotch-gambit:main:1",
+          "id": "scotch-gambit:line-01-5-qe7:1",
           "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
           "movesUci": [
             "g1f3"
@@ -33,10 +35,10 @@
             "b8c6"
           ],
           "san": "Nf3",
-          "comment": "Attack e5."
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
         },
         {
-          "id": "scotch-gambit:main:2",
+          "id": "scotch-gambit:line-01-5-qe7:2",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
           "movesUci": [
             "d2d4"
@@ -45,246 +47,10 @@
             "e5d4"
           ],
           "san": "d4",
-          "comment": "The Scotch break. You open the center immediately."
+          "comment": "Open the center right away to accelerate piece development."
         },
         {
-          "id": "scotch-gambit:main:3",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-          "movesUci": [
-            "f1c4"
-          ],
-          "opponentReplies": [
-            "f8c5"
-          ],
-          "san": "Bc4",
-          "comment": "The gambit. You develop against f7 instead of taking the pawn back with Nxd4."
-        },
-        {
-          "id": "scotch-gambit:main:4",
-          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
-          "movesUci": [
-            "c2c3"
-          ],
-          "opponentReplies": [
-            "g8f6"
-          ],
-          "san": "c3",
-          "comment": "Offer the pawn for a pawn center. If Black takes, d4 follows."
-        },
-        {
-          "id": "scotch-gambit:main:5",
-          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
-          "movesUci": [
-            "c3d4"
-          ],
-          "opponentReplies": [
-            "c5b4"
-          ],
-          "san": "cxd4",
-          "comment": "Recapture with a full center."
-        },
-        {
-          "id": "scotch-gambit:main:6",
-          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
-          "movesUci": [
-            "c1d2"
-          ],
-          "opponentReplies": [
-            "b4d2"
-          ],
-          "san": "Bd2",
-          "comment": "Interpose. You can also play Nc3."
-        },
-        {
-          "id": "scotch-gambit:main:7",
-          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/5N2/PP1b1PPP/RN1QK2R w KQkq - 0 8",
-          "movesUci": [
-            "b1d2"
-          ],
-          "opponentReplies": [
-            "d7d5"
-          ],
-          "san": "Nbxd2",
-          "comment": "Recapture and prepare O-O and e5."
-        },
-        {
-          "id": "scotch-gambit:main:8",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9",
-          "movesUci": [
-            "e4d5"
-          ],
-          "opponentReplies": [
-            "f6d5"
-          ],
-          "san": "exd5",
-          "comment": "Open lines."
-        },
-        {
-          "id": "scotch-gambit:main:9",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
-          "movesUci": [
-            "e1g1"
-          ],
-          "opponentReplies": [],
-          "san": "O-O",
-          "comment": "Castle. The d-file and the bishop on c4 are your assets."
-        }
-      ]
-    },
-    {
-      "id": "castle",
-      "name": "4...Bc5 5.O-O",
-      "steps": [
-        {
-          "id": "scotch-gambit:castle:0",
-          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-          "movesUci": [
-            "e2e4"
-          ],
-          "opponentReplies": [
-            "e7e5"
-          ],
-          "san": "e4",
-          "comment": "Open game."
-        },
-        {
-          "id": "scotch-gambit:castle:1",
-          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-          "movesUci": [
-            "g1f3"
-          ],
-          "opponentReplies": [
-            "b8c6"
-          ],
-          "san": "Nf3",
-          "comment": "Attack e5."
-        },
-        {
-          "id": "scotch-gambit:castle:2",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-          "movesUci": [
-            "d2d4"
-          ],
-          "opponentReplies": [
-            "e5d4"
-          ],
-          "san": "d4",
-          "comment": "Scotch break."
-        },
-        {
-          "id": "scotch-gambit:castle:3",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-          "movesUci": [
-            "f1c4"
-          ],
-          "opponentReplies": [
-            "f8c5"
-          ],
-          "san": "Bc4",
-          "comment": "Gambit bishop."
-        },
-        {
-          "id": "scotch-gambit:castle:4",
-          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
-          "movesUci": [
-            "e1g1"
-          ],
-          "opponentReplies": [
-            "g8f6"
-          ],
-          "san": "O-O",
-          "comment": "Castle first and keep c3 in reserve."
-        },
-        {
-          "id": "scotch-gambit:castle:5",
-          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/5N2/PPP2PPP/RNBQ1RK1 w kq - 4 6",
-          "movesUci": [
-            "e4e5"
-          ],
-          "opponentReplies": [
-            "d7d5"
-          ],
-          "san": "e5",
-          "comment": "Kick the knight."
-        },
-        {
-          "id": "scotch-gambit:castle:6",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n2n2/2bpP3/2Bp4/5N2/PPP2PPP/RNBQ1RK1 w kq d6 0 7",
-          "movesUci": [
-            "e5f6"
-          ],
-          "opponentReplies": [
-            "d5c4"
-          ],
-          "san": "exf6",
-          "comment": "Take. The pawn on f6 is a wedge if Black recaptures the wrong way."
-        },
-        {
-          "id": "scotch-gambit:castle:7",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n2P2/2b5/2pp4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8",
-          "movesUci": [
-            "f6g7"
-          ],
-          "opponentReplies": [
-            "h8g8"
-          ],
-          "san": "fxg7",
-          "comment": "Open the king."
-        },
-        {
-          "id": "scotch-gambit:castle:8",
-          "fenBefore": "r1bqk1r1/ppp2pPp/2n5/2b5/2pp4/5N2/PPP2PPP/RNBQ1RK1 w q - 1 9",
-          "movesUci": [
-            "f1e1"
-          ],
-          "opponentReplies": [],
-          "san": "Re1+",
-          "comment": "Check down the open file before Black consolidates."
-        }
-      ]
-    },
-    {
-      "id": "nf6",
-      "name": "4...Nf6 — Two Knights",
-      "steps": [
-        {
-          "id": "scotch-gambit:nf6:0",
-          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-          "movesUci": [
-            "e2e4"
-          ],
-          "opponentReplies": [
-            "e7e5"
-          ],
-          "san": "e4",
-          "comment": "Open game."
-        },
-        {
-          "id": "scotch-gambit:nf6:1",
-          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-          "movesUci": [
-            "g1f3"
-          ],
-          "opponentReplies": [
-            "b8c6"
-          ],
-          "san": "Nf3",
-          "comment": "Attack e5."
-        },
-        {
-          "id": "scotch-gambit:nf6:2",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-          "movesUci": [
-            "d2d4"
-          ],
-          "opponentReplies": [
-            "e5d4"
-          ],
-          "san": "d4",
-          "comment": "Scotch break."
-        },
-        {
-          "id": "scotch-gambit:nf6:3",
+          "id": "scotch-gambit:line-01-5-qe7:3",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
           "movesUci": [
             "f1c4"
@@ -293,74 +59,40 @@
             "g8f6"
           ],
           "san": "Bc4",
-          "comment": "Gambit bishop."
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
         },
         {
-          "id": "scotch-gambit:nf6:4",
+          "id": "scotch-gambit:line-01-5-qe7:4",
           "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
           "movesUci": [
             "e4e5"
           ],
           "opponentReplies": [
-            "d7d5"
+            "d8e7"
           ],
           "san": "e5",
-          "comment": "The thematic kick."
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
         },
         {
-          "id": "scotch-gambit:nf6:5",
-          "fenBefore": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
-          "movesUci": [
-            "c4b5"
-          ],
-          "opponentReplies": [
-            "f6e4"
-          ],
-          "san": "Bb5",
-          "comment": "Pin the knight and keep the bishop. Retreating to b3 or e2 is also possible."
-        },
-        {
-          "id": "scotch-gambit:nf6:6",
-          "fenBefore": "r1bqkb1r/ppp2ppp/2n5/1B1pP3/3pn3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 7",
-          "movesUci": [
-            "f3d4"
-          ],
-          "opponentReplies": [
-            "c8d7"
-          ],
-          "san": "Nxd4",
-          "comment": "Win the pawn back and centralize."
-        },
-        {
-          "id": "scotch-gambit:nf6:7",
-          "fenBefore": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
-          "movesUci": [
-            "b5c6"
-          ],
-          "opponentReplies": [
-            "b7c6"
-          ],
-          "san": "Bxc6",
-          "comment": "Damage the queenside structure."
-        },
-        {
-          "id": "scotch-gambit:nf6:8",
-          "fenBefore": "r2qkb1r/p1pb1ppp/2p5/3pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 0 9",
+          "id": "scotch-gambit:line-01-5-qe7:5",
+          "fenBefore": "r1b1kb1r/ppppqppp/2n2n2/4P3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
           "movesUci": [
             "e1g1"
           ],
           "opponentReplies": [],
           "san": "O-O",
-          "comment": "Castle. c4 or f3 will challenge the knight on e4."
+          "comment": "Castle immediately to prepare Re1 along the e-file against Black’s queen."
         }
       ]
     },
     {
-      "id": "max-lange",
-      "name": "Max Lange — 5.O-O Nxe4",
+      "id": "line-02-4-be7-followed-by-nh6",
+      "name": "4...Be7 followed by Nh6",
+      "lineNumber": 2,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Be7 5. c3 dxc3 6. Qd5 Nh6 7. Bxh6 gxh6 8. Qxf7#",
       "steps": [
         {
-          "id": "scotch-gambit:max-lange:0",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:0",
           "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
           "movesUci": [
             "e2e4"
@@ -369,10 +101,10 @@
             "e7e5"
           ],
           "san": "e4",
-          "comment": "Open game."
+          "comment": "Claim central space and open lines for the queen and bishop."
         },
         {
-          "id": "scotch-gambit:max-lange:1",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:1",
           "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
           "movesUci": [
             "g1f3"
@@ -381,10 +113,10 @@
             "b8c6"
           ],
           "san": "Nf3",
-          "comment": "Attack e5."
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
         },
         {
-          "id": "scotch-gambit:max-lange:2",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:2",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
           "movesUci": [
             "d2d4"
@@ -393,246 +125,10 @@
             "e5d4"
           ],
           "san": "d4",
-          "comment": "Scotch break."
+          "comment": "Open the center right away to accelerate piece development."
         },
         {
-          "id": "scotch-gambit:max-lange:3",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-          "movesUci": [
-            "f1c4"
-          ],
-          "opponentReplies": [
-            "g8f6"
-          ],
-          "san": "Bc4",
-          "comment": "Gambit bishop."
-        },
-        {
-          "id": "scotch-gambit:max-lange:4",
-          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
-          "movesUci": [
-            "e1g1"
-          ],
-          "opponentReplies": [
-            "f6e4"
-          ],
-          "san": "O-O",
-          "comment": "The Max Lange move order. You castle before pushing e5."
-        },
-        {
-          "id": "scotch-gambit:max-lange:5",
-          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/8/2Bpn3/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
-          "movesUci": [
-            "f1e1"
-          ],
-          "opponentReplies": [
-            "d7d5"
-          ],
-          "san": "Re1",
-          "comment": "Pin the knight to the king along the e-file."
-        },
-        {
-          "id": "scotch-gambit:max-lange:6",
-          "fenBefore": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
-          "movesUci": [
-            "c4d5"
-          ],
-          "opponentReplies": [
-            "d8d5"
-          ],
-          "san": "Bxd5",
-          "comment": "Take with check ideas and open the center."
-        },
-        {
-          "id": "scotch-gambit:max-lange:7",
-          "fenBefore": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 8",
-          "movesUci": [
-            "b1c3"
-          ],
-          "opponentReplies": [
-            "d5a5"
-          ],
-          "san": "Nc3",
-          "comment": "Develop with tempo against the queen and the knight."
-        },
-        {
-          "id": "scotch-gambit:max-lange:8",
-          "fenBefore": "r1b1kb1r/ppp2ppp/2n5/q7/3pn3/2N2N2/PPP2PPP/R1BQR1K1 w kq - 2 9",
-          "movesUci": [
-            "c3e4"
-          ],
-          "opponentReplies": [],
-          "san": "Nxe4",
-          "comment": "Win the piece back. You are fully developed."
-        }
-      ]
-    },
-    {
-      "id": "bb4",
-      "name": "4...Bb4+",
-      "steps": [
-        {
-          "id": "scotch-gambit:bb4:0",
-          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-          "movesUci": [
-            "e2e4"
-          ],
-          "opponentReplies": [
-            "e7e5"
-          ],
-          "san": "e4",
-          "comment": "Open game."
-        },
-        {
-          "id": "scotch-gambit:bb4:1",
-          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-          "movesUci": [
-            "g1f3"
-          ],
-          "opponentReplies": [
-            "b8c6"
-          ],
-          "san": "Nf3",
-          "comment": "Attack e5."
-        },
-        {
-          "id": "scotch-gambit:bb4:2",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-          "movesUci": [
-            "d2d4"
-          ],
-          "opponentReplies": [
-            "e5d4"
-          ],
-          "san": "d4",
-          "comment": "Scotch break."
-        },
-        {
-          "id": "scotch-gambit:bb4:3",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-          "movesUci": [
-            "f1c4"
-          ],
-          "opponentReplies": [
-            "f8b4"
-          ],
-          "san": "Bc4",
-          "comment": "Gambit bishop."
-        },
-        {
-          "id": "scotch-gambit:bb4:4",
-          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bBpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
-          "movesUci": [
-            "c2c3"
-          ],
-          "opponentReplies": [
-            "d4c3"
-          ],
-          "san": "c3",
-          "comment": "Interpose with a pawn that also attacks the bishop and supports d4."
-        },
-        {
-          "id": "scotch-gambit:bb4:5",
-          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
-          "movesUci": [
-            "e1g1"
-          ],
-          "opponentReplies": [
-            "c3b2"
-          ],
-          "san": "O-O",
-          "comment": "Sacrifice for development. The king is safe and Black's king is not."
-        },
-        {
-          "id": "scotch-gambit:bb4:6",
-          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/5N2/Pp3PPP/RNBQ1RK1 w kq - 0 7",
-          "movesUci": [
-            "c1b2"
-          ],
-          "opponentReplies": [
-            "g8f6"
-          ],
-          "san": "Bxb2",
-          "comment": "The dark-squared bishop arrives with tempo against g7."
-        },
-        {
-          "id": "scotch-gambit:bb4:7",
-          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/8/1bB1P3/5N2/PB3PPP/RN1Q1RK1 w kq - 1 8",
-          "movesUci": [
-            "e4e5"
-          ],
-          "opponentReplies": [
-            "d7d5"
-          ],
-          "san": "e5",
-          "comment": "Kick the knight and open the bishop."
-        },
-        {
-          "id": "scotch-gambit:bb4:8",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n2n2/3pP3/1bB5/5N2/PB3PPP/RN1Q1RK1 w kq d6 0 9",
-          "movesUci": [
-            "e5f6"
-          ],
-          "opponentReplies": [
-            "d5c4"
-          ],
-          "san": "exf6",
-          "comment": "Open the center."
-        },
-        {
-          "id": "scotch-gambit:bb4:9",
-          "fenBefore": "r1bqk2r/ppp2ppp/2n2P2/8/1bp5/5N2/PB3PPP/RN1Q1RK1 w kq - 0 10",
-          "movesUci": [
-            "d1e2"
-          ],
-          "opponentReplies": [],
-          "san": "Qe2+",
-          "comment": "Check. The queen also eyes the loose pieces."
-        }
-      ]
-    },
-    {
-      "id": "be7",
-      "name": "4...Be7",
-      "steps": [
-        {
-          "id": "scotch-gambit:be7:0",
-          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-          "movesUci": [
-            "e2e4"
-          ],
-          "opponentReplies": [
-            "e7e5"
-          ],
-          "san": "e4",
-          "comment": "Open game."
-        },
-        {
-          "id": "scotch-gambit:be7:1",
-          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-          "movesUci": [
-            "g1f3"
-          ],
-          "opponentReplies": [
-            "b8c6"
-          ],
-          "san": "Nf3",
-          "comment": "Attack e5."
-        },
-        {
-          "id": "scotch-gambit:be7:2",
-          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-          "movesUci": [
-            "d2d4"
-          ],
-          "opponentReplies": [
-            "e5d4"
-          ],
-          "san": "d4",
-          "comment": "Scotch break."
-        },
-        {
-          "id": "scotch-gambit:be7:3",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:3",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
           "movesUci": [
             "f1c4"
@@ -641,10 +137,10 @@
             "f8e7"
           ],
           "san": "Bc4",
-          "comment": "Gambit bishop."
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
         },
         {
-          "id": "scotch-gambit:be7:4",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:4",
           "fenBefore": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
           "movesUci": [
             "c2c3"
@@ -653,50 +149,52 @@
             "d4c3"
           ],
           "san": "c3",
-          "comment": "Take the center. The passive bishop does not fight for d4."
+          "comment": "Offer another pawn to open the b3-g8 diagonal and seize rapid development."
         },
         {
-          "id": "scotch-gambit:be7:5",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:5",
           "fenBefore": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
           "movesUci": [
-            "b1c3"
+            "d1d5"
           ],
           "opponentReplies": [
-            "g8f6"
+            "g8h6"
           ],
-          "san": "Nxc3",
-          "comment": "Develop with the recapture. You can also play O-O."
+          "san": "Qd5",
+          "comment": "Double-attack f7 and threaten checkmate while leaving Black’s kingside exposed."
         },
         {
-          "id": "scotch-gambit:be7:6",
-          "fenBefore": "r1bqk2r/ppppbppp/2n2n2/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 1 7",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:6",
+          "fenBefore": "r1bqk2r/ppppbppp/2n4n/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R w KQkq - 2 7",
           "movesUci": [
-            "e4e5"
+            "c1h6"
           ],
           "opponentReplies": [
-            "f6g4"
+            "g7h6"
           ],
-          "san": "e5",
-          "comment": "Space and a kick."
+          "san": "Bxh6",
+          "comment": "Remove the defender of f7; if Black recaptures, mate follows on f7."
         },
         {
-          "id": "scotch-gambit:be7:7",
-          "fenBefore": "r1bqk2r/ppppbppp/2n5/4P3/2B3n1/2N2N2/PP3PPP/R1BQK2R w KQkq - 1 8",
+          "id": "scotch-gambit:line-02-4-be7-followed-by-nh6:7",
+          "fenBefore": "r1bqk2r/ppppbp1p/2n4p/3Q4/2B1P3/2p2N2/PP3PPP/RN2K2R w KQkq - 0 8",
           "movesUci": [
-            "e1g1"
+            "d5f7"
           ],
           "opponentReplies": [],
-          "san": "O-O",
-          "comment": "Castle. h3 will collect the knight, and Qb3 eyes f7."
+          "san": "Qxf7#",
+          "comment": "Deliver checkmate on f7 now that the defender has been eliminated."
         }
       ]
     },
     {
-      "id": "d6",
-      "name": "4...d6",
+      "id": "line-03-4-be7-5-c3",
+      "name": "4...Be7 5. c3",
+      "lineNumber": 3,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Be7 5. c3 dxc3 6. Qd5 Nh6 7. Bxh6 O-O 8. Bxg7 Kxg7 9. Nxc3",
       "steps": [
         {
-          "id": "scotch-gambit:d6:0",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:0",
           "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
           "movesUci": [
             "e2e4"
@@ -705,10 +203,10 @@
             "e7e5"
           ],
           "san": "e4",
-          "comment": "Open game."
+          "comment": "Claim central space and open lines for the queen and bishop."
         },
         {
-          "id": "scotch-gambit:d6:1",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:1",
           "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
           "movesUci": [
             "g1f3"
@@ -717,10 +215,10 @@
             "b8c6"
           ],
           "san": "Nf3",
-          "comment": "Attack e5."
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
         },
         {
-          "id": "scotch-gambit:d6:2",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:2",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
           "movesUci": [
             "d2d4"
@@ -729,23 +227,23 @@
             "e5d4"
           ],
           "san": "d4",
-          "comment": "Scotch break."
+          "comment": "Open the center right away to accelerate piece development."
         },
         {
-          "id": "scotch-gambit:d6:3",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:3",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
           "movesUci": [
             "f1c4"
           ],
           "opponentReplies": [
-            "d7d6"
+            "f8e7"
           ],
           "san": "Bc4",
-          "comment": "Gambit bishop."
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
         },
         {
-          "id": "scotch-gambit:d6:4",
-          "fenBefore": "r1bqkbnr/ppp2ppp/2np4/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:4",
+          "fenBefore": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
           "movesUci": [
             "c2c3"
           ],
@@ -753,62 +251,64 @@
             "d4c3"
           ],
           "san": "c3",
-          "comment": "Build the center."
+          "comment": "Offer another pawn to open the b3-g8 diagonal and seize rapid development."
         },
         {
-          "id": "scotch-gambit:d6:5",
-          "fenBefore": "r1bqkbnr/ppp2ppp/2np4/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:5",
+          "fenBefore": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
           "movesUci": [
-            "b1c3"
+            "d1d5"
           ],
           "opponentReplies": [
-            "g8f6"
+            "g8h6"
           ],
-          "san": "Nxc3",
-          "comment": "Develop."
+          "san": "Qd5",
+          "comment": "Double-attack f7 and threaten checkmate while leaving Black’s kingside exposed."
         },
         {
-          "id": "scotch-gambit:d6:6",
-          "fenBefore": "r1bqkb1r/ppp2ppp/2np1n2/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 1 7",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:6",
+          "fenBefore": "r1bqk2r/ppppbppp/2n4n/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R w KQkq - 2 7",
           "movesUci": [
-            "e1g1"
-          ],
-          "opponentReplies": [
-            "f8e7"
-          ],
-          "san": "O-O",
-          "comment": "Castle."
-        },
-        {
-          "id": "scotch-gambit:d6:7",
-          "fenBefore": "r1bqk2r/ppp1bppp/2np1n2/8/2B1P3/2N2N2/PP3PPP/R1BQ1RK1 w kq - 3 8",
-          "movesUci": [
-            "d1b3"
+            "c1h6"
           ],
           "opponentReplies": [
             "e8g8"
           ],
-          "san": "Qb3",
-          "comment": "Hit f7 and b7. Black's setup is cramped."
+          "san": "Bxh6",
+          "comment": "Remove the defender of f7; if Black recaptures, mate follows on f7."
         },
         {
-          "id": "scotch-gambit:d6:8",
-          "fenBefore": "r1bq1rk1/ppp1bppp/2np1n2/8/2B1P3/1QN2N2/PP3PPP/R1B2RK1 w - - 5 9",
+          "id": "scotch-gambit:line-03-4-be7-5-c3:7",
+          "fenBefore": "r1bq1rk1/ppppbppp/2n4B/3Q4/2B1P3/2p2N2/PP3PPP/RN2K2R w KQ - 1 8",
           "movesUci": [
-            "f1d1"
+            "h6g7"
+          ],
+          "opponentReplies": [
+            "g8g7"
+          ],
+          "san": "Bxg7",
+          "comment": "Snatch the g7-bishop with check-like pressure and force Black’s king out."
+        },
+        {
+          "id": "scotch-gambit:line-03-4-be7-5-c3:8",
+          "fenBefore": "r1bq1r2/ppppbpkp/2n5/3Q4/2B1P3/2p2N2/PP3PPP/RN2K2R w KQ - 0 9",
+          "movesUci": [
+            "b1c3"
           ],
           "opponentReplies": [],
-          "san": "Rd1",
-          "comment": "The d6-pawn is a target on the half-open file."
+          "san": "Nxc3",
+          "comment": "Recover the gambit pawn with active development and a huge lead."
         }
       ]
     },
     {
-      "id": "takes",
-      "name": "4...Bc5 5.c3 dxc3",
+      "id": "line-04-4-bb4-followed-by-bc5",
+      "name": "4...Bb4 followed by Bc5",
+      "lineNumber": 4,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3 6. bxc3 Bc5 7. Bxf7+ Kxf7 8. Qd5+ Ke8 9. Qxc5",
       "steps": [
         {
-          "id": "scotch-gambit:takes:0",
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:0",
           "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
           "movesUci": [
             "e2e4"
@@ -817,10 +317,10 @@
             "e7e5"
           ],
           "san": "e4",
-          "comment": "Open game."
+          "comment": "Claim central space and open lines for the queen and bishop."
         },
         {
-          "id": "scotch-gambit:takes:1",
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:1",
           "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
           "movesUci": [
             "g1f3"
@@ -829,10 +329,10 @@
             "b8c6"
           ],
           "san": "Nf3",
-          "comment": "Attack e5."
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
         },
         {
-          "id": "scotch-gambit:takes:2",
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:2",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
           "movesUci": [
             "d2d4"
@@ -841,10 +341,1408 @@
             "e5d4"
           ],
           "san": "d4",
-          "comment": "Scotch break."
+          "comment": "Open the center right away to accelerate piece development."
         },
         {
-          "id": "scotch-gambit:takes:3",
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8b4"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bBpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Block the check and offer the c3-pawn to open lines for your pieces."
+        },
+        {
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:5",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b2c3"
+          ],
+          "opponentReplies": [
+            "b4c5"
+          ],
+          "san": "bxc3",
+          "comment": "Recapture toward the center and keep the c3-pawn ready to support d4."
+        },
+        {
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:6",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2P2N2/P4PPP/RNBQK2R w KQkq - 1 7",
+          "movesUci": [
+            "c4f7"
+          ],
+          "opponentReplies": [
+            "e8f7"
+          ],
+          "san": "Bxf7+",
+          "comment": "Sacrifice the bishop to drag Black’s king into the open center."
+        },
+        {
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:7",
+          "fenBefore": "r1bq2nr/pppp1kpp/2n5/2b5/4P3/2P2N2/P4PPP/RNBQK2R w KQ - 0 8",
+          "movesUci": [
+            "d1d5"
+          ],
+          "opponentReplies": [
+            "f7e8"
+          ],
+          "san": "Qd5+",
+          "comment": "Fork Black’s exposed king and undefended c5-bishop."
+        },
+        {
+          "id": "scotch-gambit:line-04-4-bb4-followed-by-bc5:8",
+          "fenBefore": "r1bqk1nr/pppp2pp/2n5/2bQ4/4P3/2P2N2/P4PPP/RNB1K2R w KQ - 2 9",
+          "movesUci": [
+            "d5c5"
+          ],
+          "opponentReplies": [],
+          "san": "Qxc5",
+          "comment": "Win back the piece with a decisive lead in development and king safety."
+        }
+      ]
+    },
+    {
+      "id": "line-05-4-bb4-followed-by-6-ba5",
+      "name": "4...Bb4+ followed by 6...Ba5",
+      "lineNumber": 5,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3 6. bxc3 Ba5 7. Qb3 Qe7 8. O-O",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8b4"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bBpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Block the check and offer the c3-pawn to open lines for your pieces."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:5",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b2c3"
+          ],
+          "opponentReplies": [
+            "b4a5"
+          ],
+          "san": "bxc3",
+          "comment": "Recapture toward the center and keep the c3-pawn ready to support d4."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:6",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/b7/2B1P3/2P2N2/P4PPP/RNBQK2R w KQkq - 1 7",
+          "movesUci": [
+            "d1b3"
+          ],
+          "opponentReplies": [
+            "d8e7"
+          ],
+          "san": "Qb3",
+          "comment": "Pressure f7 and b7 simultaneously, forcing Black onto the defensive."
+        },
+        {
+          "id": "scotch-gambit:line-05-4-bb4-followed-by-6-ba5:7",
+          "fenBefore": "r1b1k1nr/ppppqppp/2n5/b7/2B1P3/1QP2N2/P4PPP/RNB1K2R w KQkq - 3 8",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [],
+          "san": "O-O",
+          "comment": "Tuck the king away and prepare to open the center with Re1 or d5."
+        }
+      ]
+    },
+    {
+      "id": "line-06-4-bb4-followed-by-6-be7-and-7-qd5",
+      "name": "4...Bb4 followed by 6...Be7 and 7.Qd5",
+      "lineNumber": 6,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3 6. bxc3 Be7 7. Qd5 Nh6 8. Bxh6 O-O 9. Bg5 Bxg5 10. Qxg5 Qxg5 11. Nxg5",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8b4"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bBpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Block the check and offer the c3-pawn to open lines for your pieces."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:5",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b2c3"
+          ],
+          "opponentReplies": [
+            "b4e7"
+          ],
+          "san": "bxc3",
+          "comment": "Recapture toward the center and keep the c3-pawn ready to support d4."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:6",
+          "fenBefore": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2P2N2/P4PPP/RNBQK2R w KQkq - 1 7",
+          "movesUci": [
+            "d1d5"
+          ],
+          "opponentReplies": [
+            "g8h6"
+          ],
+          "san": "Qd5",
+          "comment": "Threaten mate on f7 immediately, forcing Black’s knight to the rim."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:7",
+          "fenBefore": "r1bqk2r/ppppbppp/2n4n/3Q4/2B1P3/2P2N2/P4PPP/RNB1K2R w KQkq - 3 8",
+          "movesUci": [
+            "c1h6"
+          ],
+          "opponentReplies": [
+            "e8g8"
+          ],
+          "san": "Bxh6",
+          "comment": "Eliminate the knight guarding f7 and crack open Black’s kingside."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:8",
+          "fenBefore": "r1bq1rk1/ppppbppp/2n4B/3Q4/2B1P3/2P2N2/P4PPP/RN2K2R w KQ - 1 9",
+          "movesUci": [
+            "h6g5"
+          ],
+          "opponentReplies": [
+            "e7g5"
+          ],
+          "san": "Bg5",
+          "comment": "Pin and challenge Black’s queen with tempo, forcing favorable trades."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:9",
+          "fenBefore": "r1bq1rk1/pppp1ppp/2n5/3Q2b1/2B1P3/2P2N2/P4PPP/RN2K2R w KQ - 0 10",
+          "movesUci": [
+            "d5g5"
+          ],
+          "opponentReplies": [
+            "d8g5"
+          ],
+          "san": "Qxg5",
+          "comment": "Recapture with the queen to keep pressure on the kingside."
+        },
+        {
+          "id": "scotch-gambit:line-06-4-bb4-followed-by-6-be7-and-7-qd5:10",
+          "fenBefore": "r1b2rk1/pppp1ppp/2n5/6q1/2B1P3/2P2N2/P4PPP/RN2K2R w KQ - 0 11",
+          "movesUci": [
+            "f3g5"
+          ],
+          "opponentReplies": [],
+          "san": "Nxg5",
+          "comment": "Win a piece/material advantage with an active knight on the kingside."
+        }
+      ]
+    },
+    {
+      "id": "line-07-5-e5-followed-by-d5",
+      "name": "5. e5 followed by d5",
+      "lineNumber": 7,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 10. Be3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "d7d5"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:5",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+          "movesUci": [
+            "c4b5"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "Bb5",
+          "comment": "Pin the c6-knight so Black cannot comfortably protect the d5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:6",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n5/1B1pP3/3pn3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 7",
+          "movesUci": [
+            "f3d4"
+          ],
+          "opponentReplies": [
+            "c8d7"
+          ],
+          "san": "Nxd4",
+          "comment": "Recover the gambit pawn centrally while keeping pressure on c6."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:7",
+          "fenBefore": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+          "movesUci": [
+            "b5c6"
+          ],
+          "opponentReplies": [
+            "b7c6"
+          ],
+          "san": "Bxc6",
+          "comment": "Double Black’s queenside pawns and eliminate a key defender."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:8",
+          "fenBefore": "r2qkb1r/p1pb1ppp/2p5/3pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 0 9",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "O-O",
+          "comment": "Get the king to safety and bring the rook into the game."
+        },
+        {
+          "id": "scotch-gambit:line-07-5-e5-followed-by-d5:9",
+          "fenBefore": "r2qk2r/p1pb1ppp/2p5/2bpP3/3Nn3/8/PPP2PPP/RNBQ1RK1 w kq - 2 10",
+          "movesUci": [
+            "c1e3"
+          ],
+          "opponentReplies": [],
+          "san": "Be3",
+          "comment": "Develop cleanly and challenge Black’s active dark-squared bishop."
+        }
+      ]
+    },
+    {
+      "id": "line-08-5-e5-d5-followed-by-7-bd7",
+      "name": "5. e5 d5 followed by 7...Bd7",
+      "lineNumber": 8,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 10. Be3 O-O 11. f3 Ng5 12. f4",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "d7d5"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:5",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+          "movesUci": [
+            "c4b5"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "Bb5",
+          "comment": "Pin the c6-knight so Black cannot comfortably protect the d5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:6",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n5/1B1pP3/3pn3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 7",
+          "movesUci": [
+            "f3d4"
+          ],
+          "opponentReplies": [
+            "c8d7"
+          ],
+          "san": "Nxd4",
+          "comment": "Recover the gambit pawn centrally while keeping pressure on c6."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:7",
+          "fenBefore": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+          "movesUci": [
+            "b5c6"
+          ],
+          "opponentReplies": [
+            "b7c6"
+          ],
+          "san": "Bxc6",
+          "comment": "Double Black’s queenside pawns and eliminate a key defender."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:8",
+          "fenBefore": "r2qkb1r/p1pb1ppp/2p5/3pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 0 9",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "O-O",
+          "comment": "Get the king to safety and bring the rook into the game."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:9",
+          "fenBefore": "r2qk2r/p1pb1ppp/2p5/2bpP3/3Nn3/8/PPP2PPP/RNBQ1RK1 w kq - 2 10",
+          "movesUci": [
+            "c1e3"
+          ],
+          "opponentReplies": [
+            "e8g8"
+          ],
+          "san": "Be3",
+          "comment": "Develop cleanly and challenge Black’s active dark-squared bishop."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:10",
+          "fenBefore": "r2q1rk1/p1pb1ppp/2p5/2bpP3/3Nn3/4B3/PPP2PPP/RN1Q1RK1 w - - 4 11",
+          "movesUci": [
+            "f2f3"
+          ],
+          "opponentReplies": [
+            "e4g5"
+          ],
+          "san": "f3",
+          "comment": "Kick Black’s centralized e4-knight away from its strong outpost."
+        },
+        {
+          "id": "scotch-gambit:line-08-5-e5-d5-followed-by-7-bd7:11",
+          "fenBefore": "r2q1rk1/p1pb1ppp/2p5/2bpP1n1/3N4/4BP2/PPP3PP/RN1Q1RK1 w - - 1 12",
+          "movesUci": [
+            "f3f4"
+          ],
+          "opponentReplies": [],
+          "san": "f4",
+          "comment": "Chase the knight again and gain kingside space with tempo."
+        }
+      ]
+    },
+    {
+      "id": "line-09-5-e5-d5-followed-by-7-bc5",
+      "name": "5. e5 d5 followed by 7...Bc5",
+      "lineNumber": 9,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bc5 8. Be3 O-O 9. Nxc6 bxc6 10. Bxc5 Nxc5 11. Bxc6",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "d7d5"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:5",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+          "movesUci": [
+            "c4b5"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "Bb5",
+          "comment": "Pin the c6-knight so Black cannot comfortably protect the d5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:6",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2n5/1B1pP3/3pn3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 7",
+          "movesUci": [
+            "f3d4"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "Nxd4",
+          "comment": "Recover the gambit pawn centrally while keeping pressure on c6."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:7",
+          "fenBefore": "r1bqk2r/ppp2ppp/2n5/1BbpP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+          "movesUci": [
+            "c1e3"
+          ],
+          "opponentReplies": [
+            "e8g8"
+          ],
+          "san": "Be3",
+          "comment": "Develop a piece and contest the active a7-g1 diagonal."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:8",
+          "fenBefore": "r1bq1rk1/ppp2ppp/2n5/1BbpP3/3Nn3/4B3/PPP2PPP/RN1QK2R w KQ - 3 9",
+          "movesUci": [
+            "d4c6"
+          ],
+          "opponentReplies": [
+            "b7c6"
+          ],
+          "san": "Nxc6",
+          "comment": "Damage Black’s queenside pawn structure before resolving the center."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:9",
+          "fenBefore": "r1bq1rk1/p1p2ppp/2p5/1BbpP3/4n3/4B3/PPP2PPP/RN1QK2R w KQ - 0 10",
+          "movesUci": [
+            "e3c5"
+          ],
+          "opponentReplies": [
+            "e4c5"
+          ],
+          "san": "Bxc5",
+          "comment": "Trade off Black’s dangerous c5-bishop and leave the knight loose."
+        },
+        {
+          "id": "scotch-gambit:line-09-5-e5-d5-followed-by-7-bc5:10",
+          "fenBefore": "r1bq1rk1/p1p2ppp/2p5/1BnpP3/8/8/PPP2PPP/RN1QK2R w KQ - 0 11",
+          "movesUci": [
+            "b5c6"
+          ],
+          "opponentReplies": [],
+          "san": "Bxc6",
+          "comment": "Win the c6-pawn cleanly while keeping an active bishop."
+        }
+      ]
+    },
+    {
+      "id": "line-10-5-ng4",
+      "name": "5...Ng4",
+      "lineNumber": 10,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Ng4 6. O-O Ngxe5 7. Nxe5 Nxe5 8. Re1 Qe7 9. f4 Nxc4 10. Rxe7+",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-10-5-ng4:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6g4"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:5",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4P3/2Bp2n1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "g4e5"
+          ],
+          "san": "O-O",
+          "comment": "Castle calmly, ignoring the e5-pawn so Re1 will pin everything on the e-file."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:6",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4n3/2Bp4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+          "movesUci": [
+            "f3e5"
+          ],
+          "opponentReplies": [
+            "c6e5"
+          ],
+          "san": "Nxe5",
+          "comment": "Clear the e-file so your rook can target Black’s king and queen."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:7",
+          "fenBefore": "r1bqkb1r/pppp1ppp/8/4n3/2Bp4/8/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+          "movesUci": [
+            "f1e1"
+          ],
+          "opponentReplies": [
+            "d8e7"
+          ],
+          "san": "Re1",
+          "comment": "Pin the centralized knight to Black’s uncastled king."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:8",
+          "fenBefore": "r1b1kb1r/ppppqppp/8/4n3/2Bp4/8/PPP2PPP/RNBQR1K1 w kq - 2 9",
+          "movesUci": [
+            "f2f4"
+          ],
+          "opponentReplies": [
+            "e5c4"
+          ],
+          "san": "f4",
+          "comment": "Attack the pinned knight with a pawn to win material."
+        },
+        {
+          "id": "scotch-gambit:line-10-5-ng4:9",
+          "fenBefore": "r1b1kb1r/ppppqppp/8/8/2np1P2/8/PPP3PP/RNBQR1K1 w kq - 0 10",
+          "movesUci": [
+            "e1e7"
+          ],
+          "opponentReplies": [],
+          "san": "Rxe7+",
+          "comment": "Capture with check along the open e-file, winning the pinned piece."
+        }
+      ]
+    },
+    {
+      "id": "line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5",
+      "name": "4...Nf6 followed by 5...Ng4 and 6...Ngxe5",
+      "lineNumber": 11,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Ng4 6. O-O Ngxe5 7. Nxe5 Nxe5 8. Re1 Qe7 9. f4 Nxc4 10. Rxe7+ Bxe7 11. Qxd4",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6g4"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:5",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4P3/2Bp2n1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "g4e5"
+          ],
+          "san": "O-O",
+          "comment": "Castle calmly, ignoring the e5-pawn so Re1 will pin everything on the e-file."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:6",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4n3/2Bp4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+          "movesUci": [
+            "f3e5"
+          ],
+          "opponentReplies": [
+            "c6e5"
+          ],
+          "san": "Nxe5",
+          "comment": "Clear the e-file so your rook can target Black’s king and queen."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:7",
+          "fenBefore": "r1bqkb1r/pppp1ppp/8/4n3/2Bp4/8/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+          "movesUci": [
+            "f1e1"
+          ],
+          "opponentReplies": [
+            "d8e7"
+          ],
+          "san": "Re1",
+          "comment": "Pin the centralized knight to Black’s uncastled king."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:8",
+          "fenBefore": "r1b1kb1r/ppppqppp/8/4n3/2Bp4/8/PPP2PPP/RNBQR1K1 w kq - 2 9",
+          "movesUci": [
+            "f2f4"
+          ],
+          "opponentReplies": [
+            "e5c4"
+          ],
+          "san": "f4",
+          "comment": "Attack the pinned knight with a pawn to win material."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:9",
+          "fenBefore": "r1b1kb1r/ppppqppp/8/8/2np1P2/8/PPP3PP/RNBQR1K1 w kq - 0 10",
+          "movesUci": [
+            "e1e7"
+          ],
+          "opponentReplies": [
+            "f8e7"
+          ],
+          "san": "Rxe7+",
+          "comment": "Capture with check along the open e-file, winning the pinned piece."
+        },
+        {
+          "id": "scotch-gambit:line-11-4-nf6-followed-by-5-ng4-and-6-ngxe5:10",
+          "fenBefore": "r1b1k2r/ppppbppp/8/8/2np1P2/8/PPP3PP/RNBQ2K1 w kq - 0 11",
+          "movesUci": [
+            "d1d4"
+          ],
+          "opponentReplies": [],
+          "san": "Qxd4",
+          "comment": "Centralize the queen and regain the pawn with a huge lead in development."
+        }
+      ]
+    },
+    {
+      "id": "line-12-5-ng4-followed-by-6-be7",
+      "name": "5...Ng4 followed by 6...Be7",
+      "lineNumber": 12,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Ng4 6. O-O Be7 7. Re1 O-O 8. h3 Nh6 9. Bxh6 gxh6 10. Nxd4 Nxd4 11. Qxd4",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6g4"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:5",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4P3/2Bp2n1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "f8e7"
+          ],
+          "san": "O-O",
+          "comment": "Castle calmly, ignoring the e5-pawn so Re1 will pin everything on the e-file."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:6",
+          "fenBefore": "r1bqk2r/ppppbppp/2n5/4P3/2Bp2n1/5N2/PPP2PPP/RNBQ1RK1 w kq - 3 7",
+          "movesUci": [
+            "f1e1"
+          ],
+          "opponentReplies": [
+            "e8g8"
+          ],
+          "san": "Re1",
+          "comment": "Seize the open e-file and prepare to win back the d4-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:7",
+          "fenBefore": "r1bq1rk1/ppppbppp/2n5/4P3/2Bp2n1/5N2/PPP2PPP/RNBQR1K1 w - - 5 8",
+          "movesUci": [
+            "h2h3"
+          ],
+          "opponentReplies": [
+            "g4h6"
+          ],
+          "san": "h3",
+          "comment": "Drive the g4-knight away to an awkward square on the rim."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:8",
+          "fenBefore": "r1bq1rk1/ppppbppp/2n4n/4P3/2Bp4/5N1P/PPP2PP1/RNBQR1K1 w - - 1 9",
+          "movesUci": [
+            "c1h6"
+          ],
+          "opponentReplies": [
+            "g7h6"
+          ],
+          "san": "Bxh6",
+          "comment": "Shatter Black’s castled king shelter by taking on h6."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:9",
+          "fenBefore": "r1bq1rk1/ppppbp1p/2n4p/4P3/2Bp4/5N1P/PPP2PP1/RN1QR1K1 w - - 0 10",
+          "movesUci": [
+            "f3d4"
+          ],
+          "opponentReplies": [
+            "c6d4"
+          ],
+          "san": "Nxd4",
+          "comment": "Recapture the d4-pawn centrally while opening lines."
+        },
+        {
+          "id": "scotch-gambit:line-12-5-ng4-followed-by-6-be7:10",
+          "fenBefore": "r1bq1rk1/ppppbp1p/7p/4P3/2Bn4/7P/PPP2PP1/RN1QR1K1 w - - 0 11",
+          "movesUci": [
+            "d1d4"
+          ],
+          "opponentReplies": [],
+          "san": "Qxd4",
+          "comment": "Centralize the queen, targeting g7 and dominating the board."
+        }
+      ]
+    },
+    {
+      "id": "line-13-5-e5-ne4",
+      "name": "5. e5 Ne4...",
+      "lineNumber": 13,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Ne4 6. Qe2 Nc5 7. c3 dxc3 8. Nxc3 Be7 9. O-O O-O 10. Be3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:5",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4P3/2Bpn3/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "d1e2"
+          ],
+          "opponentReplies": [
+            "e4c5"
+          ],
+          "san": "Qe2",
+          "comment": "Target the e4-knight and clear the back rank for queenside play."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:6",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/2n1P3/2Bp4/5N2/PPP1QPPP/RNB1K2R w KQkq - 3 7",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s remaining central pawn and open the c3-square."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:7",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/2n1P3/2B5/2p2N2/PP2QPPP/RNB1K2R w KQkq - 0 8",
+          "movesUci": [
+            "b1c3"
+          ],
+          "opponentReplies": [
+            "f8e7"
+          ],
+          "san": "Nxc3",
+          "comment": "Recapture with the knight, developing cleanly with central control."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:8",
+          "fenBefore": "r1bqk2r/ppppbppp/2n5/2n1P3/2B5/2N2N2/PP2QPPP/R1B1K2R w KQkq - 1 9",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "e8g8"
+          ],
+          "san": "O-O",
+          "comment": "Castle to safety and connect your rooks."
+        },
+        {
+          "id": "scotch-gambit:line-13-5-e5-ne4:9",
+          "fenBefore": "r1bq1rk1/ppppbppp/2n5/2n1P3/2B5/2N2N2/PP2QPPP/R1B2RK1 w - - 3 10",
+          "movesUci": [
+            "c1e3"
+          ],
+          "opponentReplies": [],
+          "san": "Be3",
+          "comment": "Develop the final minor piece and challenge Black’s c5-knight."
+        }
+      ]
+    },
+    {
+      "id": "line-14-decline-their-decline",
+      "name": "Decline their decline!",
+      "lineNumber": 14,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5 Ne4 6. Qe2 Nc5 7. c3 d3 8. Qe3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:4",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "e5",
+          "comment": "Push forward with tempo, chasing Black’s knight and cramping their kingside."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:5",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/4P3/2Bpn3/5N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "d1e2"
+          ],
+          "opponentReplies": [
+            "e4c5"
+          ],
+          "san": "Qe2",
+          "comment": "Target the e4-knight and clear the back rank for queenside play."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:6",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/2n1P3/2Bp4/5N2/PPP1QPPP/RNB1K2R w KQkq - 3 7",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4d3"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s remaining central pawn and open the c3-square."
+        },
+        {
+          "id": "scotch-gambit:line-14-decline-their-decline:7",
+          "fenBefore": "r1bqkb1r/pppp1ppp/2n5/2n1P3/2B5/2Pp1N2/PP2QPPP/RNB1K2R w KQkq - 0 8",
+          "movesUci": [
+            "e2e3"
+          ],
+          "opponentReplies": [],
+          "san": "Qe3",
+          "comment": "Side-step the pawn attack and pick up the overextended d3-pawn."
+        }
+      ]
+    },
+    {
+      "id": "line-15-my-fave-line",
+      "name": "My Fave Line!",
+      "lineNumber": 15,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 dxc3 6. Bxf7+ Kxf7 7. Qd5+ Ke8 8. Qxc5",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:3",
           "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
           "movesUci": [
             "f1c4"
@@ -853,10 +1751,10 @@
             "f8c5"
           ],
           "san": "Bc4",
-          "comment": "Gambit bishop."
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
         },
         {
-          "id": "scotch-gambit:takes:4",
+          "id": "scotch-gambit:line-15-my-fave-line:4",
           "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
           "movesUci": [
             "c2c3"
@@ -865,11 +1763,773 @@
             "d4c3"
           ],
           "san": "c3",
-          "comment": "Gambit."
+          "comment": "Offer the gambit pawn to open the diagonal and attack Black’s center."
         },
         {
-          "id": "scotch-gambit:takes:5",
+          "id": "scotch-gambit:line-15-my-fave-line:5",
           "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "c4f7"
+          ],
+          "opponentReplies": [
+            "e8f7"
+          ],
+          "san": "Bxf7+",
+          "comment": "Sacrifice the bishop to strip Black’s king of castling rights."
+        },
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:6",
+          "fenBefore": "r1bq2nr/pppp1kpp/2n5/2b5/4P3/2p2N2/PP3PPP/RNBQK2R w KQ - 0 7",
+          "movesUci": [
+            "d1d5"
+          ],
+          "opponentReplies": [
+            "f7e8"
+          ],
+          "san": "Qd5+",
+          "comment": "Check the exposed king and fork the undefended c5-bishop."
+        },
+        {
+          "id": "scotch-gambit:line-15-my-fave-line:7",
+          "fenBefore": "r1bqk1nr/pppp2pp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R w KQ - 2 8",
+          "movesUci": [
+            "d5c5"
+          ],
+          "opponentReplies": [],
+          "san": "Qxc5",
+          "comment": "Win back the bishop while leaving Black’s king stranded in the center."
+        }
+      ]
+    },
+    {
+      "id": "line-16-my-fave-line-continued",
+      "name": "My Fave Line Continued",
+      "lineNumber": 16,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 dxc3 6. Bxf7+ Kxf7 7. Qd5+ Ke8 8. Qxc5 d6 9. Qh5+ g6 10. Qb5 Bg4 11. Nxc3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Offer the gambit pawn to open the diagonal and attack Black’s center."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:5",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "c4f7"
+          ],
+          "opponentReplies": [
+            "e8f7"
+          ],
+          "san": "Bxf7+",
+          "comment": "Sacrifice the bishop to strip Black’s king of castling rights."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:6",
+          "fenBefore": "r1bq2nr/pppp1kpp/2n5/2b5/4P3/2p2N2/PP3PPP/RNBQK2R w KQ - 0 7",
+          "movesUci": [
+            "d1d5"
+          ],
+          "opponentReplies": [
+            "f7e8"
+          ],
+          "san": "Qd5+",
+          "comment": "Check the exposed king and fork the undefended c5-bishop."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:7",
+          "fenBefore": "r1bqk1nr/pppp2pp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R w KQ - 2 8",
+          "movesUci": [
+            "d5c5"
+          ],
+          "opponentReplies": [
+            "d7d6"
+          ],
+          "san": "Qxc5",
+          "comment": "Win back the bishop while leaving Black’s king stranded in the center."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:8",
+          "fenBefore": "r1bqk1nr/ppp3pp/2np4/2Q5/4P3/2p2N2/PP3PPP/RNB1K2R w KQ - 0 9",
+          "movesUci": [
+            "c5h5"
+          ],
+          "opponentReplies": [
+            "g7g6"
+          ],
+          "san": "Qh5+",
+          "comment": "Check the king and force weakening dark-square holes on the kingside."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:9",
+          "fenBefore": "r1bqk1nr/ppp4p/2np2p1/7Q/4P3/2p2N2/PP3PPP/RNB1K2R w KQ - 0 10",
+          "movesUci": [
+            "h5b5"
+          ],
+          "opponentReplies": [
+            "c8g4"
+          ],
+          "san": "Qb5",
+          "comment": "Retreat actively while eyeing b7 and maintaining pressure."
+        },
+        {
+          "id": "scotch-gambit:line-16-my-fave-line-continued:10",
+          "fenBefore": "r2qk1nr/ppp4p/2np2p1/1Q6/4P1b1/2p2N2/PP3PPP/RNB1K2R w KQ - 2 11",
+          "movesUci": [
+            "b1c3"
+          ],
+          "opponentReplies": [],
+          "san": "Nxc3",
+          "comment": "Recover the c3-pawn with development and a safer king."
+        }
+      ]
+    },
+    {
+      "id": "line-17-what-if-they-play-6-kf8",
+      "name": "What if they play 6...Kf8?",
+      "lineNumber": 17,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 dxc3 6. Bxf7+ Kf8 7. Bb3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Offer the gambit pawn to open the diagonal and attack Black’s center."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:5",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "c4f7"
+          ],
+          "opponentReplies": [
+            "e8f8"
+          ],
+          "san": "Bxf7+",
+          "comment": "Sacrifice the bishop to strip Black’s king of castling rights."
+        },
+        {
+          "id": "scotch-gambit:line-17-what-if-they-play-6-kf8:6",
+          "fenBefore": "r1bq1knr/pppp1Bpp/2n5/2b5/4P3/2p2N2/PP3PPP/RNBQK2R w KQ - 1 7",
+          "movesUci": [
+            "f7b3"
+          ],
+          "opponentReplies": [],
+          "san": "Bb3",
+          "comment": "Drop the bishop back to its strong diagonal, keeping Black’s king trapped."
+        }
+      ]
+    },
+    {
+      "id": "line-18-the-true-nature-of-our-gambit",
+      "name": "The true nature of our Gambit",
+      "lineNumber": 18,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 Nf6 6. cxd4 Bb4+ 7. Nbd2 Nxe4 8. O-O Nxd2 9. Re1+ Ne7 10. Bxd2 Bxd2 11. Qxd2",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "f8c5"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:4",
+          "fenBefore": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "c3",
+          "comment": "Offer the gambit pawn to open the diagonal and attack Black’s center."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:5",
+          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "c3d4"
+          ],
+          "opponentReplies": [
+            "c5b4"
+          ],
+          "san": "cxd4",
+          "comment": "Recapture to build a massive classical pawn center."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:6",
+          "fenBefore": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+          "movesUci": [
+            "b1d2"
+          ],
+          "opponentReplies": [
+            "f6e4"
+          ],
+          "san": "Nbd2",
+          "comment": "Block the check flexibly while defending e4 and keeping c3 intact."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:7",
+          "fenBefore": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1N1PPP/R1BQK2R w KQkq - 0 8",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "e4d2"
+          ],
+          "san": "O-O",
+          "comment": "Castle quickly and invite Black to open the e-file for your rook."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:8",
+          "fenBefore": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/5N2/PP1n1PPP/R1BQ1RK1 w kq - 0 9",
+          "movesUci": [
+            "f1e1"
+          ],
+          "opponentReplies": [
+            "c6e7"
+          ],
+          "san": "Re1+",
+          "comment": "Pin the e7-knight along the e-file with check."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:9",
+          "fenBefore": "r1bqk2r/ppppnppp/8/8/1bBP4/5N2/PP1n1PPP/R1BQR1K1 w kq - 2 10",
+          "movesUci": [
+            "c1d2"
+          ],
+          "opponentReplies": [
+            "b4d2"
+          ],
+          "san": "Bxd2",
+          "comment": "Recapture with the bishop while keeping the pin and initiative."
+        },
+        {
+          "id": "scotch-gambit:line-18-the-true-nature-of-our-gambit:10",
+          "fenBefore": "r1bqk2r/ppppnppp/8/8/2BP4/5N2/PP1b1PPP/R2QR1K1 w kq - 0 11",
+          "movesUci": [
+            "d1d2"
+          ],
+          "opponentReplies": [],
+          "san": "Qxd2",
+          "comment": "Connect the rooks and maintain full central and development control."
+        }
+      ]
+    },
+    {
+      "id": "line-19-4-h6",
+      "name": "4...h6",
+      "lineNumber": 19,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 h6 5. c3 Nf6 6. e5 Ng4 7. cxd4 d5 8. Bb3 Bb4+ 9. Nc3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-19-4-h6:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "h7h6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:4",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "g8f6"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s extra pawn immediately and open lines."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:5",
+          "fenBefore": "r1bqkb1r/pppp1pp1/2n2n1p/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+          "movesUci": [
+            "e4e5"
+          ],
+          "opponentReplies": [
+            "f6g4"
+          ],
+          "san": "e5",
+          "comment": "Grab space with tempo against Black’s newly developed knight."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:6",
+          "fenBefore": "r1bqkb1r/pppp1pp1/2n4p/4P3/2Bp2n1/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+          "movesUci": [
+            "c3d4"
+          ],
+          "opponentReplies": [
+            "d7d5"
+          ],
+          "san": "cxd4",
+          "comment": "Establish a strong pawn center while Black’s knight sits offside."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:7",
+          "fenBefore": "r1bqkb1r/ppp2pp1/2n4p/3pP3/2BP2n1/5N2/PP3PPP/RNBQK2R w KQkq d6 0 8",
+          "movesUci": [
+            "c4b3"
+          ],
+          "opponentReplies": [
+            "f8b4"
+          ],
+          "san": "Bb3",
+          "comment": "Preserve your active light-squared bishop on the a2-g8 diagonal."
+        },
+        {
+          "id": "scotch-gambit:line-19-4-h6:8",
+          "fenBefore": "r1bqk2r/ppp2pp1/2n4p/3pP3/1b1P2n1/1B3N2/PP3PPP/RNBQK2R w KQkq - 2 9",
+          "movesUci": [
+            "b1c3"
+          ],
+          "opponentReplies": [],
+          "san": "Nc3",
+          "comment": "Develop with natural defense against the pin."
+        }
+      ]
+    },
+    {
+      "id": "line-20-4-h6-5-c3-dxc3",
+      "name": "4...h6 5. c3 dxc3",
+      "lineNumber": 20,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 h6 5. c3 dxc3 6. Nxc3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "h7h6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:4",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s extra pawn immediately and open lines."
+        },
+        {
+          "id": "scotch-gambit:line-20-4-h6-5-c3-dxc3:5",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b1c3"
+          ],
+          "opponentReplies": [],
+          "san": "Nxc3",
+          "comment": "Recapture with the knight and enjoy effortless piece development."
+        }
+      ]
+    },
+    {
+      "id": "line-21-how-to-keep-your-advantage-flowing",
+      "name": "How to keep your advantage flowing",
+      "lineNumber": 21,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 h6 5. c3 dxc3 6. Nxc3 Bb4 7. O-O Bxc3 8. bxc3",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "h7h6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:4",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s extra pawn immediately and open lines."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:5",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b1c3"
+          ],
+          "opponentReplies": [
+            "f8b4"
+          ],
+          "san": "Nxc3",
+          "comment": "Recapture with the knight and enjoy effortless piece development."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:6",
+          "fenBefore": "r1bqk1nr/pppp1pp1/2n4p/8/1bB1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 1 7",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [
+            "b4c3"
+          ],
+          "san": "O-O",
+          "comment": "Castle swiftly and ignore the pin to keep your attack rolling."
+        },
+        {
+          "id": "scotch-gambit:line-21-how-to-keep-your-advantage-flowing:7",
+          "fenBefore": "r1bqk1nr/pppp1pp1/2n4p/8/2B1P3/2b2N2/PP3PPP/R1BQ1RK1 w kq - 0 8",
+          "movesUci": [
+            "b2c3"
+          ],
+          "opponentReplies": [],
+          "san": "bxc3",
+          "comment": "Recapture toward the center, gaining the bishop pair and an open b-file."
+        }
+      ]
+    },
+    {
+      "id": "line-22-4-h6-6-d6",
+      "name": "4...h6 6...d6",
+      "lineNumber": 22,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 h6 5. c3 dxc3 6. Nxc3 d6 7. O-O",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "h7h6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:4",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Challenge Black’s extra pawn immediately and open lines."
+        },
+        {
+          "id": "scotch-gambit:line-22-4-h6-6-d6:5",
+          "fenBefore": "r1bqkbnr/pppp1pp1/2n4p/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
           "movesUci": [
             "b1c3"
           ],
@@ -877,41 +2537,185 @@
             "d7d6"
           ],
           "san": "Nxc3",
-          "comment": "Develop. This is the Scotch Gambit accepted."
+          "comment": "Recapture with the knight and enjoy effortless piece development."
         },
         {
-          "id": "scotch-gambit:takes:6",
-          "fenBefore": "r1bqk1nr/ppp2ppp/2np4/2b5/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 7",
+          "id": "scotch-gambit:line-22-4-h6-6-d6:6",
+          "fenBefore": "r1bqkbnr/ppp2pp1/2np3p/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 7",
           "movesUci": [
             "e1g1"
+          ],
+          "opponentReplies": [],
+          "san": "O-O",
+          "comment": "Castle quickly so your rook can enter the center via e1."
+        }
+      ]
+    },
+    {
+      "id": "line-23-4-d6-5-c3",
+      "name": "4...d6 5.c3",
+      "lineNumber": 23,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 d6 5. c3 dxc3 6. Nxc3 Nf6 7. Qb3 Qe7 8. O-O",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "d7d6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:4",
+          "fenBefore": "r1bqkbnr/ppp2ppp/2np4/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "movesUci": [
+            "c2c3"
+          ],
+          "opponentReplies": [
+            "d4c3"
+          ],
+          "san": "c3",
+          "comment": "Challenge the d4-pawn immediately to open lines against Black’s cramped setup."
+        },
+        {
+          "id": "scotch-gambit:line-23-4-d6-5-c3:5",
+          "fenBefore": "r1bqkbnr/ppp2ppp/2np4/8/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "movesUci": [
+            "b1c3"
           ],
           "opponentReplies": [
             "g8f6"
           ],
-          "san": "O-O",
-          "comment": "Castle."
+          "san": "Nxc3",
+          "comment": "Develop the knight naturally while reclaiming central influence."
         },
         {
-          "id": "scotch-gambit:takes:7",
-          "fenBefore": "r1bqk2r/ppp2ppp/2np1n2/2b5/2B1P3/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+          "id": "scotch-gambit:line-23-4-d6-5-c3:6",
+          "fenBefore": "r1bqkb1r/ppp2ppp/2np1n2/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 1 7",
           "movesUci": [
-            "c1g5"
+            "d1b3"
           ],
           "opponentReplies": [
-            "h7h6"
+            "d8e7"
           ],
-          "san": "Bg5",
-          "comment": "Pin the knight that defends against e5 and Ng5 ideas."
+          "san": "Qb3",
+          "comment": "Eye f7 and b7 together, forcing Black’s queen into a passive defense."
         },
         {
-          "id": "scotch-gambit:takes:8",
-          "fenBefore": "r1bqk2r/ppp2pp1/2np1n1p/2b3B1/2B1P3/2N2N2/PP3PPP/R2Q1RK1 w kq - 0 9",
+          "id": "scotch-gambit:line-23-4-d6-5-c3:7",
+          "fenBefore": "r1b1kb1r/ppp1qppp/2np1n2/8/2B1P3/1QN2N2/PP3PPP/R1B1K2R w KQkq - 3 8",
           "movesUci": [
-            "g5h4"
+            "e1g1"
           ],
           "opponentReplies": [],
-          "san": "Bh4",
-          "comment": "Keep the pin. O-O for Black does not break it."
+          "san": "O-O",
+          "comment": "Castle to safety with a huge lead in development and open files."
+        }
+      ]
+    },
+    {
+      "id": "line-24-4-qf6-taking-advantage-of-the-queen",
+      "name": "4...Qf6 taking advantage of the queen",
+      "lineNumber": 24,
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Qf6 5. O-O",
+      "steps": [
+        {
+          "id": "scotch-gambit:line-24-4-qf6-taking-advantage-of-the-queen:0",
+          "fenBefore": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "movesUci": [
+            "e2e4"
+          ],
+          "opponentReplies": [
+            "e7e5"
+          ],
+          "san": "e4",
+          "comment": "Claim central space and open lines for the queen and bishop."
+        },
+        {
+          "id": "scotch-gambit:line-24-4-qf6-taking-advantage-of-the-queen:1",
+          "fenBefore": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "movesUci": [
+            "g1f3"
+          ],
+          "opponentReplies": [
+            "b8c6"
+          ],
+          "san": "Nf3",
+          "comment": "Develop a knight toward the center and attack Black’s e5-pawn."
+        },
+        {
+          "id": "scotch-gambit:line-24-4-qf6-taking-advantage-of-the-queen:2",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "movesUci": [
+            "d2d4"
+          ],
+          "opponentReplies": [
+            "e5d4"
+          ],
+          "san": "d4",
+          "comment": "Open the center right away to accelerate piece development."
+        },
+        {
+          "id": "scotch-gambit:line-24-4-qf6-taking-advantage-of-the-queen:3",
+          "fenBefore": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "movesUci": [
+            "f1c4"
+          ],
+          "opponentReplies": [
+            "d8f6"
+          ],
+          "san": "Bc4",
+          "comment": "Offer the Scotch Gambit pawn while aiming straight at Black’s weak f7-square."
+        },
+        {
+          "id": "scotch-gambit:line-24-4-qf6-taking-advantage-of-the-queen:4",
+          "fenBefore": "r1b1kbnr/pppp1ppp/2n2q2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "movesUci": [
+            "e1g1"
+          ],
+          "opponentReplies": [],
+          "san": "O-O",
+          "comment": "Castle rapidly to meet Black’s premature queen sortie with Re1 and e5."
         }
       ]
     }

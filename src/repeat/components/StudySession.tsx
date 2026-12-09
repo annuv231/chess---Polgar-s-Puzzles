@@ -2,6 +2,11 @@ import { Chessboard } from "react-chessboard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Deck, Step } from "@repeat/types/deck";
 import { isCorrectMove, playUciSequence } from "@repeat/lib/chess/uci";
+import {
+  formatEvalLabel,
+  useEngineEval,
+} from "@repeat/lib/chess/engineEval";
+import { EvalBar } from "@repeat/components/EvalBar";
 import { Chess } from "chess.js";
 import { Link } from "react-router-dom";
 import {
@@ -95,6 +100,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const [fen, setFen] = useState(step?.fenBefore ?? "");
   const fenRef = useRef(fen);
   const [phase, setPhase] = useState<Phase>(step ? "input" : "done");
+  const engineEval = useEngineEval(phase === "done" ? "" : fen);
   const [wrongSquare, setWrongSquare] = useState<string | null>(null);
   const [hint, setHint] = useState(false);
   const [completed, setCompleted] = useState<QueuedStep[]>([]);
@@ -120,7 +126,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     if (!next || !nextStep) {
       if (lineId) {
         setStore((currentStore) => {
-          const marked = markLineComplete(currentStore, deck.id, lineId);
+          const marked = markLineComplete(currentStore, deck.id, lineId, mode);
           if (marked !== currentStore) saveProgress(marked);
           return marked;
         });
@@ -131,7 +137,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     fenRef.current = nextStep.fenBefore;
     setFen(nextStep.fenBefore);
     setPhase("input");
-  }, [deck, lineId]);
+  }, [deck, lineId, mode]);
 
   const advanceQueue = useCallback(
     (nextStore: ProgressStore, requeueCurrent: boolean) => {
@@ -251,7 +257,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   };
 
   const hintFrom =
-    (mode === "practice" || hint) && phase === "input"
+    hint && phase === "input"
       ? step?.movesUci[0]?.slice(0, 2)
       : undefined;
 
@@ -319,6 +325,13 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   if (phase === "done" || !step || !current) {
     const moreLeft =
       buildStudyQueue(deck, store, loadSettings(), lineId).length > 0;
+    const currentIndex = lineId
+      ? deck.lines.findIndex((entry) => entry.id === lineId)
+      : -1;
+    const nextLine =
+      currentIndex >= 0 && currentIndex + 1 < deck.lines.length
+        ? deck.lines[currentIndex + 1]
+        : undefined;
     return (
       <StudyFrame progress={1} deckSlug={deck.slug}>
         <div className="flex h-full flex-1 items-center justify-center">
@@ -334,11 +347,23 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
                   : "Nothing is due right now. Open a line to drill it anyway."}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {nextLine && (
+                <Link
+                  to={`/repeat/study/${deck.slug}?mode=${mode}&line=${nextLine.id}`}
+                  className="rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white"
+                >
+                  Next line
+                </Link>
+              )}
               {(lineId || moreLeft) && (
                 <button
                   type="button"
                   onClick={playAgain}
-                  className="rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white"
+                  className={
+                    nextLine
+                      ? "rounded-full border border-zinc-600 px-5 py-2 text-sm"
+                      : "rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white"
+                  }
                 >
                   {lineId ? "Play line again" : "Next moves"}
                 </button>
@@ -358,13 +383,20 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
 
   const lesson = showLesson ? (
     <div className="rounded-xl bg-white px-4 py-3 text-zinc-900 shadow-sm">
-      {step.comment && <p className="text-sm leading-6">{step.comment}</p>}
-      <p className={`${step.comment ? "mt-2" : ""} text-sm font-semibold`}>
-        {describeMove(step.san)}
-      </p>
+      <div className="flex items-center gap-2">
+        <span className="rounded-md bg-violet-100 px-2 py-0.5 font-mono text-sm font-bold text-violet-900">
+          {step.san}
+        </span>
+        <p className="text-sm font-semibold">{describeMove(step.san)}</p>
+      </div>
+      {step.comment && (
+        <p className="mt-2 text-sm leading-6 text-zinc-700">{step.comment}</p>
+      )}
     </div>
   ) : (
-    <p className="text-sm text-zinc-400">Find the move.</p>
+    <p className="text-sm text-zinc-400">
+      Find the move. Use Hint if you need a clue.
+    </p>
   );
 
   return (
@@ -377,7 +409,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
                 <BookIcon />
                 {mode === "practice" ? "Learn" : "Train"}
               </span>
-              <span className="truncate text-zinc-200">{deck.name}</span>
+              <span className="truncate text-zinc-200">{current.lineName}</span>
               <span className="ml-auto shrink-0 text-zinc-400">
                 #{stepNumber(step.id)}
               </span>
@@ -400,8 +432,11 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             {lesson}
           </div>
 
-          <div className="mx-auto aspect-square w-full max-w-[680px] shrink-0 md:w-[min(72vh,calc(100vw-420px))] md:min-w-[280px]">
-            <Chessboard options={chessboardOptions} />
+          <div className="mx-auto flex w-full max-w-[712px] shrink-0 items-stretch justify-center gap-2.5 md:w-[min(calc(72vh+34px),calc(100vw-420px))] md:min-w-[308px]">
+            <EvalBar score={engineEval} orientation={boardOrientation} />
+            <div className="aspect-square min-w-0 flex-1">
+              <Chessboard options={chessboardOptions} />
+            </div>
           </div>
         </div>
 
@@ -415,6 +450,14 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           </span>
           <span className="truncate text-zinc-300">{deck.name}</span>
           <span className="ml-auto text-zinc-500">#{stepNumber(step.id)}</span>
+        </div>
+        <div className="mt-2 flex items-center justify-between text-xs text-zinc-400">
+          <span className="truncate font-medium">{current.lineName}</span>
+          <span className="ml-2 shrink-0 rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">
+            {engineEval
+              ? `${formatEvalLabel(engineEval)} · d${engineEval.depth}`
+              : "Eval…"}
+          </span>
         </div>
 
         <div className="mt-4 flex-1">{lesson}

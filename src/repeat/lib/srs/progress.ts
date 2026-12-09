@@ -16,12 +16,18 @@ export type StepProgress = {
   lastReviewedAt?: string;
 };
 
+export type LineCompletion = {
+  practice?: string;
+  train?: string;
+};
+
 export type ProgressStore = {
   version: 1;
   byStepId: Record<string, StepProgress>;
   deckEnrollment: Record<string, { startedAt: string }>;
   newIntroducedToday?: { date: string; count: number };
   completedLines?: Record<string, string>;
+  completedLineModes?: Record<string, LineCompletion>;
 };
 
 const PROGRESS_KEY = "chessreps:progress:v1";
@@ -58,6 +64,7 @@ export function loadProgress(): ProgressStore {
       deckEnrollment: parsed.deckEnrollment ?? {},
       newIntroducedToday: parsed.newIntroducedToday,
       completedLines: parsed.completedLines ?? {},
+      completedLineModes: parsed.completedLineModes ?? {},
     };
   } catch {
     return emptyStore();
@@ -263,16 +270,49 @@ export function markLineComplete(
   store: ProgressStore,
   deckId: string,
   lineId: string,
+  mode?: "practice" | "train",
 ): ProgressStore {
   const key = lineProgressKey(deckId, lineId);
-  if (store.completedLines?.[key]) return store;
+  const existingModes = store.completedLineModes?.[key];
+  const alreadyMarked = Boolean(store.completedLines?.[key]);
+  const modeAlreadyMarked = mode ? Boolean(existingModes?.[mode]) : true;
+  if (alreadyMarked && modeAlreadyMarked) return store;
+
+  const now = new Date().toISOString();
   return {
     ...store,
     completedLines: {
       ...store.completedLines,
-      [key]: new Date().toISOString(),
+      [key]: store.completedLines?.[key] ?? now,
     },
+    completedLineModes: mode
+      ? {
+          ...store.completedLineModes,
+          [key]: {
+            ...existingModes,
+            [mode]: existingModes?.[mode] ?? now,
+          },
+        }
+      : store.completedLineModes,
   };
+}
+
+export function getLineCompletion(
+  store: ProgressStore,
+  deckId: string,
+  lineId: string,
+): { practice: boolean; train: boolean } {
+  const key = lineProgressKey(deckId, lineId);
+  const modes = store.completedLineModes?.[key];
+  if (modes) {
+    return {
+      practice: Boolean(modes.practice),
+      train: Boolean(modes.train),
+    };
+  }
+  // Backwards compatibility for lines completed before mode tracking existed.
+  const legacy = Boolean(store.completedLines?.[key]);
+  return { practice: legacy, train: legacy };
 }
 
 export function isLineComplete(
@@ -299,10 +339,13 @@ export function resetDeckProgress(
   const deckEnrollment = { ...store.deckEnrollment };
   delete deckEnrollment[deck.id];
   const completedLines = { ...store.completedLines };
+  const completedLineModes = { ...store.completedLineModes };
   for (const line of deck.lines) {
-    delete completedLines[lineProgressKey(deck.id, line.id)];
+    const key = lineProgressKey(deck.id, line.id);
+    delete completedLines[key];
+    delete completedLineModes[key];
   }
-  return { ...store, byStepId, deckEnrollment, completedLines };
+  return { ...store, byStepId, deckEnrollment, completedLines, completedLineModes };
 }
 
 export { Rating };

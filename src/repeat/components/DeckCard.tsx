@@ -44,7 +44,7 @@ export function DeckCard({ deck, stats, completedLines }: DeckCardProps) {
         {deck.name}
       </h2>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-        {stats.total} moves
+        {deck.lines.length} {deck.lines.length === 1 ? "line" : "lines"}
         {" · "}
         <span className={completedLines > 0 ? "font-medium text-green-600" : ""}>
           {dueLabel}

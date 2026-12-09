@@ -35,9 +35,7 @@ export function RepeatDeckPage() {
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">{deck.name}</h1>
           <p className="mt-3 text-stone-600 dark:text-stone-400">
-            {deck.lines.length} {deck.lines.length === 1 ? 'line' : 'lines'} ·{' '}
-            {deck.lines.reduce((n, line) => n + line.steps.length, 0)} moves to
-            learn
+            {deck.lines.length} {deck.lines.length === 1 ? 'line' : 'lines'}
           </p>
           <DeckLineList deck={deck} />
         </div>

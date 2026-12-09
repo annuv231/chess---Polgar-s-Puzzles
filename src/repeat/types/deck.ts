@@ -11,9 +11,14 @@ export type Step = {
   comment?: string;
 };
 
+export type LineSection = "essentials" | "beyond";
+
 export type Line = {
   id: string;
   name: string;
+  lineNumber?: number;
+  section?: LineSection;
+  pgn?: string;
   steps: Step[];
 };
 
