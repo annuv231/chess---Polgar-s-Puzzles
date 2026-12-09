@@ -24,7 +24,7 @@ import {
 
 export type StudyMode = "practice" | "train";
 
-type Phase = "input" | "autoplay" | "wrong" | "done";
+type Phase = "input" | "autoplay" | "done";
 
 function findStep(deck: Deck, stepId: string): Step | undefined {
   for (const line of deck.lines) {
@@ -100,7 +100,6 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const fenRef = useRef(fen);
   const [phase, setPhase] = useState<Phase>(step ? "input" : "done");
   const engineEval = useEngineEval(fen);
-  const [wrongSquare, setWrongSquare] = useState<string | null>(null);
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   const [sandboxHistory, setSandboxHistory] = useState<string[]>([]);
   const [lastLineName, setLastLineName] = useState(
@@ -123,7 +122,6 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const showStep = useCallback((nextQueue: QueuedStep[]) => {
     queueRef.current = nextQueue;
     setQueue(nextQueue);
-    setWrongSquare(null);
     setSelectedSquare(null);
     setSandboxHistory([]);
     setHint(false);
@@ -204,30 +202,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       );
 
       if (!result.ok) {
-        const chess = new Chess(fen);
-        let landed: string | null = null;
-        try {
-          const played = chess.move({
-            from: sourceSquare,
-            to: targetSquare,
-            promotion: promo,
-          });
-          if (played) landed = chess.fen();
-        } catch {
-          landed = null;
-        }
-        setWrongSquare(targetSquare);
-        setPhase("wrong");
-        const restoreFen = step.fenBefore;
-        const stepId = step.id;
-        if (landed) setPosition(landed);
-        later(() => {
-          if (queueRef.current[0]?.stepId !== stepId) return;
-          setWrongSquare(null);
-          setPosition(restoreFen);
-          setPhase("input");
-        }, 550);
-        return Boolean(landed);
+        return false;
       }
 
       const nextStore = gradeStep(store, step.id, Rating.Good);
@@ -376,8 +351,13 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   };
 
   const goBack = () => {
+    if (phase === "autoplay") return;
+    if (sandboxHistory.length > 0) {
+      undoSandboxMove();
+      return;
+    }
     const previous = completed.at(-1);
-    if (!previous || phase === "autoplay") return;
+    if (!previous) return;
     setCompleted(completed.slice(0, -1));
     showStep([previous, ...queueRef.current]);
   };
@@ -468,29 +448,6 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
                 }}
               />
             )}
-            {square === wrongSquare && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "8%",
-                  right: "8%",
-                  width: "34%",
-                  aspectRatio: "1",
-                  zIndex: 5,
-                  pointerEvents: "none",
-                }}
-              >
-                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden>
-                  <rect width="24" height="24" rx="5" fill="#d32f2f" />
-                  <path
-                    d="M7 7 L17 17 M17 7 L7 17"
-                    stroke="white"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-            )}
           </div>
         );
       },
@@ -507,7 +464,6 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       onSquareClick,
       phase,
       selectedSquare,
-      wrongSquare,
     ],
   );
 
@@ -658,6 +614,9 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     </p>
   );
 
+  const canGoBack =
+    (sandboxHistory.length > 0 || completed.length > 0) && phase !== "autoplay";
+
   const activeLineName = current?.lineName ?? lastLineName;
   const activeStepBadge = isExplore
     ? "Done"
@@ -719,6 +678,52 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           </div>
         </div>
 
+        <nav className="mt-1 flex shrink-0 items-center justify-around rounded-[4px] border border-[#38444d] bg-[#192734] px-2 py-1.5 text-[#8899a6] md:hidden">
+          <button
+            type="button"
+            onClick={() =>
+              setMode((currentMode) =>
+                currentMode === "practice" ? "train" : "practice",
+              )
+            }
+            className="flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9]"
+            aria-label={mode === "practice" ? "Switch to train" : "Switch to learn"}
+          >
+            <ModeIcon />
+            <span>{mode === "practice" ? "Learn" : "Train"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setHint((value) => !value)}
+            disabled={isExplore}
+            className={`flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30 ${hint ? "text-[#1d9bf0]" : ""}`}
+            aria-label="Hint"
+          >
+            <HintIcon />
+            <span>Hint</span>
+          </button>
+          <button
+            type="button"
+            onClick={goBack}
+            disabled={!canGoBack}
+            className="flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
+            aria-label="Previous move"
+          >
+            <Chevron direction="left" />
+            <span>Back</span>
+          </button>
+          <button
+            type="button"
+            onClick={goForward}
+            disabled={phase === "autoplay" || isExplore}
+            className="flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
+            aria-label="Next move"
+          >
+            <Chevron direction="right" />
+            <span>Forward</span>
+          </button>
+        </nav>
+
       </div>
 
       <aside className="hidden w-[320px] shrink-0 flex-col self-stretch rounded-[4px] border border-[#38444d] bg-[#192734] p-4 md:flex">
@@ -774,7 +779,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             <button
               type="button"
               onClick={goBack}
-              disabled={completed.length === 0 || phase === "autoplay"}
+              disabled={!canGoBack}
               className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
               aria-label="Previous move"
             >
@@ -834,7 +839,7 @@ function StudyFrame({
           <GearIcon />
         </Link>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col items-stretch justify-between gap-3 overflow-hidden px-3 pb-3 pt-3 md:flex-row md:items-center md:justify-center md:gap-6 md:overflow-auto md:px-6 md:pb-4">
+      <div className="flex min-h-0 flex-1 flex-col items-stretch justify-between gap-3 overflow-hidden px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:flex-row md:items-center md:justify-center md:gap-6 md:overflow-auto md:px-6 md:pb-4">
         {children}
       </div>
     </div>
