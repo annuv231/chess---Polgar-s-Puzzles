@@ -7,8 +7,6 @@ import {
   serializeCard,
   type SerializedCard,
 } from "@repeat/lib/srs/card-serialize";
-import type { AppSettings } from "@repeat/lib/srs/settings";
-import { loadSettings } from "@repeat/lib/srs/settings";
 
 export type StepProgress = {
   stepId: string;
@@ -178,7 +176,6 @@ function interleaveByLine(items: QueuedStep[]): QueuedStep[] {
 export function buildStudyQueue(
   deck: Deck,
   store: ProgressStore,
-  settings: AppSettings = loadSettings(),
   lineId?: string,
 ): QueuedStep[] {
   const lines = lineId
@@ -221,7 +218,7 @@ export function buildStudyQueue(
     return ca.due.getTime() - cb.due.getTime();
   });
 
-  const newSlice = interleaveByLine(fresh).slice(0, settings.dailyNewLimit);
+  const newSlice = interleaveByLine(fresh);
   return [...due, ...newSlice];
 }
 

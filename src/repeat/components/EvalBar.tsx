@@ -23,7 +23,7 @@ export function EvalBar({ score, orientation }: EvalBarProps) {
 
   return (
     <div
-      className="relative flex w-6 shrink-0 flex-col self-stretch overflow-hidden rounded-md border border-zinc-700 bg-zinc-900 select-none"
+      className="relative flex w-6 shrink-0 flex-col self-stretch overflow-hidden rounded-[3px] border border-[#38444d] bg-[#192734] select-none"
       aria-label={`Engine evaluation ${label}`}
       title={
         score

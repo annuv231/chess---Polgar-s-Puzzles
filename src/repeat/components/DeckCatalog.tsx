@@ -46,7 +46,7 @@ export function DeckCatalog({ decks }: DeckCatalogProps) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         {(
           [
             ["all", "All"],
@@ -58,10 +58,10 @@ export function DeckCatalog({ decks }: DeckCatalogProps) {
             key={id}
             type="button"
             onClick={() => setFilter(id)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+            className={`rounded-[4px] border px-3.5 py-1.5 text-sm font-medium transition ${
               filter === id
-                ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
-                : "bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300"
+                ? "border-[#1d9bf0] bg-[#1d9bf0] text-white"
+                : "border-[#38444d] bg-[#192734] text-[#8899a6] hover:bg-[#22303c] hover:text-[#f7f9f9]"
             }`}
           >
             {label}

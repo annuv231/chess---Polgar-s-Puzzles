@@ -9,12 +9,16 @@ export function RepeatDeckPage() {
   if (!deck) return <Navigate to="/repeat" replace />
 
   const side = deck.color === 'w' ? 'White' : 'Black'
+  const sideBadgeClass =
+    deck.color === 'w'
+      ? 'border border-[#cfd9de] bg-white text-black'
+      : 'border border-[#38444d] bg-black text-white'
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Link
         to="/repeat"
-        className="text-sm text-stone-500 no-underline hover:text-stone-800 dark:hover:text-stone-200"
+        className="text-sm text-[#8899a6] no-underline hover:text-[#1d9bf0]"
       >
         ← All decks
       </Link>
@@ -24,17 +28,21 @@ export function RepeatDeckPage() {
             {deck.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium capitalize dark:bg-stone-800"
+                className="rounded-[3px] border border-[#38444d] bg-[#22303c] px-2.5 py-0.5 text-xs font-medium capitalize text-[#8899a6]"
               >
                 {tag}
               </span>
             ))}
-            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+            <span
+              className={`rounded-[3px] px-2.5 py-0.5 text-xs font-semibold ${sideBadgeClass}`}
+            >
               Train as {side}
             </span>
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight">{deck.name}</h1>
-          <p className="mt-3 text-stone-600 dark:text-stone-400">
+          <h1 className="text-3xl font-semibold tracking-tight text-[#f7f9f9]">
+            {deck.name}
+          </h1>
+          <p className="mt-3 text-[#8899a6]">
             {deck.lines.length} {deck.lines.length === 1 ? 'line' : 'lines'}
           </p>
           <DeckLineList deck={deck} />

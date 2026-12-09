@@ -53,19 +53,19 @@ export function DeckDetailActions({ deck }: DeckDetailActionsProps) {
     : 0;
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+    <div className="self-start rounded-[4px] border border-[#38444d] bg-[#192734] p-6">
       <div className="mb-6 grid grid-cols-3 gap-4 text-center">
         <div>
-          <p className="text-2xl font-semibold text-amber-600">{stats.due}</p>
-          <p className="text-xs text-stone-500">Due</p>
+          <p className="text-2xl font-semibold text-[#1d9bf0]">{stats.due}</p>
+          <p className="text-xs text-[#8899a6]">Due</p>
         </div>
         <div>
-          <p className="text-2xl font-semibold">{stats.new}</p>
-          <p className="text-xs text-stone-500">New</p>
+          <p className="text-2xl font-semibold text-[#f7f9f9]">{stats.new}</p>
+          <p className="text-xs text-[#8899a6]">New</p>
         </div>
         <div>
-          <p className="text-2xl font-semibold">{pct}%</p>
-          <p className="text-xs text-stone-500">Learned</p>
+          <p className="text-2xl font-semibold text-[#f7f9f9]">{pct}%</p>
+          <p className="text-xs text-[#8899a6]">Learned</p>
         </div>
       </div>
 
@@ -73,24 +73,24 @@ export function DeckDetailActions({ deck }: DeckDetailActionsProps) {
         <button
           type="button"
           onClick={startDeck}
-          className="mb-3 w-full rounded-lg border border-stone-200 py-3 text-sm font-medium dark:border-stone-700"
+          className="mb-3 w-full rounded-[4px] border border-[#38444d] bg-[#22303c] py-3 text-sm font-medium text-[#f7f9f9] hover:border-[#1d9bf0]"
         >
           Add to my decks
         </button>
       )}
       <Link
         to={practiceHref}
-        className="mb-2 flex w-full items-center justify-center rounded-lg border border-amber-300 py-3 text-sm font-medium text-amber-900 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-200 dark:hover:bg-amber-950"
+        className="mb-2 flex w-full items-center justify-center rounded-[4px] border border-[#38444d] bg-[#22303c] py-3 text-sm font-medium text-[#f7f9f9] hover:border-[#1d9bf0] hover:text-[#1d9bf0]"
       >
         Learn
       </Link>
       <Link
         to={trainHref}
-        className="flex w-full items-center justify-center rounded-lg bg-stone-900 py-3 text-sm font-medium text-white dark:bg-amber-500 dark:text-stone-900"
+        className="flex w-full items-center justify-center rounded-[4px] bg-[#1d9bf0] py-3 text-sm font-medium text-white hover:bg-[#1a8cd8]"
       >
         Train
       </Link>
-      <p className="mt-3 text-center text-xs leading-5 text-stone-500">
+      <p className="mt-3 text-center text-xs leading-5 text-[#8899a6]">
         Learn shows the move and its purpose. Train hides both until you use a hint.
       </p>
     </div>

@@ -21,7 +21,6 @@ import {
   type ProgressStore,
   type QueuedStep,
 } from "@repeat/lib/srs/progress";
-import { loadSettings } from "@repeat/lib/srs/settings";
 
 export type StudyMode = "practice" | "train";
 
@@ -67,7 +66,7 @@ type StudySessionProps = {
 export function StudySession({ deck, mode, lineId }: StudySessionProps) {
   const isClient = useIsClient();
   if (!isClient) {
-    return <div className="fixed inset-0 z-30 bg-black" />;
+    return <div className="fixed inset-0 z-30 bg-[#15202b]" />;
   }
   return <StudySessionLive deck={deck} mode={mode} lineId={lineId} />;
 }
@@ -90,7 +89,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   });
 
   const [queue, setQueue] = useState<QueuedStep[]>(() =>
-    buildStudyQueue(deck, store, loadSettings(), lineId),
+    buildStudyQueue(deck, store, lineId),
   );
   const queueRef = useRef(queue);
 
@@ -235,7 +234,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   );
 
   const playAgain = () => {
-    const nextQueue = buildStudyQueue(deck, store, loadSettings(), lineId);
+    const nextQueue = buildStudyQueue(deck, store, lineId);
     setCompleted([]);
     setSessionTotal(Math.max(nextQueue.length, 1));
     showStep(nextQueue);
@@ -323,8 +322,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const showLesson = mode === "practice" || hint;
 
   if (phase === "done" || !step || !current) {
-    const moreLeft =
-      buildStudyQueue(deck, store, loadSettings(), lineId).length > 0;
+    const moreLeft = buildStudyQueue(deck, store, lineId).length > 0;
     const currentIndex = lineId
       ? deck.lines.findIndex((entry) => entry.id === lineId)
       : -1;
@@ -336,10 +334,10 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       <StudyFrame progress={1} deckSlug={deck.slug}>
         <div className="flex h-full flex-1 items-center justify-center">
           <div className="max-w-md text-center">
-            <h2 className="text-xl font-semibold">
+            <h2 className="text-xl font-semibold text-[#f7f9f9]">
               {lineId ? "Line complete" : "Session complete"}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-[#8899a6]">
               {lineId
                 ? "You finished this line."
                 : moreLeft
@@ -350,7 +348,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
               {nextLine && (
                 <Link
                   to={`/repeat/study/${deck.slug}?mode=${mode}&line=${nextLine.id}`}
-                  className="rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white"
+                  className="rounded-[4px] bg-[#1d9bf0] px-5 py-2 text-sm font-medium text-white hover:bg-[#1a8cd8]"
                 >
                   Next line
                 </Link>
@@ -361,8 +359,8 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
                   onClick={playAgain}
                   className={
                     nextLine
-                      ? "rounded-full border border-zinc-600 px-5 py-2 text-sm"
-                      : "rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white"
+                      ? "rounded-[4px] border border-[#38444d] bg-[#192734] px-5 py-2 text-sm text-[#f7f9f9] hover:border-[#1d9bf0]"
+                      : "rounded-[4px] bg-[#1d9bf0] px-5 py-2 text-sm font-medium text-white hover:bg-[#1a8cd8]"
                   }
                 >
                   {lineId ? "Play line again" : "Next moves"}
@@ -370,7 +368,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
               )}
               <Link
                 to={`/repeat/decks/${deck.slug}`}
-                className="rounded-full border border-zinc-600 px-5 py-2 text-sm"
+                className="rounded-[4px] border border-[#38444d] bg-[#192734] px-5 py-2 text-sm text-[#f7f9f9] hover:border-[#1d9bf0]"
               >
                 Back to deck
               </Link>
@@ -382,19 +380,21 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   }
 
   const lesson = showLesson ? (
-    <div className="rounded-xl bg-white px-4 py-3 text-zinc-900 shadow-sm">
+    <div className="rounded-[4px] border border-[#38444d] bg-[#22303c] px-4 py-3 text-[#f7f9f9]">
       <div className="flex items-center gap-2">
-        <span className="rounded-md bg-violet-100 px-2 py-0.5 font-mono text-sm font-bold text-violet-900">
+        <span className="rounded-[3px] bg-[#1d9bf0] px-2 py-0.5 font-mono text-sm font-bold text-white">
           {step.san}
         </span>
-        <p className="text-sm font-semibold">{describeMove(step.san)}</p>
+        <p className="text-sm font-semibold text-[#f7f9f9]">
+          {describeMove(step.san)}
+        </p>
       </div>
       {step.comment && (
-        <p className="mt-2 text-sm leading-6 text-zinc-700">{step.comment}</p>
+        <p className="mt-2 text-sm leading-6 text-[#cfd9de]">{step.comment}</p>
       )}
     </div>
   ) : (
-    <p className="text-sm text-zinc-400">
+    <p className="text-sm text-[#8899a6]">
       Find the move. Use Hint if you need a clue.
     </p>
   );
@@ -405,26 +405,26 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto md:contents">
           <div className="flex flex-col gap-3 md:hidden">
             <div className="flex items-center gap-2 px-1 text-sm">
-              <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold">
+              <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#f7f9f9]">
                 <BookIcon />
                 {mode === "practice" ? "Learn" : "Train"}
               </span>
-              <span className="truncate text-zinc-200">{current.lineName}</span>
-              <span className="ml-auto shrink-0 text-zinc-400">
+              <span className="truncate text-[#cfd9de]">{current.lineName}</span>
+              <span className="ml-auto shrink-0 text-[#8899a6]">
                 #{stepNumber(step.id)}
               </span>
             </div>
             <div className="flex items-center gap-3 px-1">
               <Link
                 to={`/repeat/decks/${deck.slug}`}
-                className="text-zinc-200"
+                className="text-[#cfd9de]"
                 aria-label="Back to deck"
               >
                 <Chevron direction="left" />
               </Link>
-              <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-zinc-800">
+              <div className="h-2.5 flex-1 overflow-hidden rounded-[2px] bg-[#22303c]">
                 <div
-                  className="h-full rounded-full bg-[#7c4dff] transition-all"
+                  className="h-full bg-[#1d9bf0] transition-all"
                   style={{ width: `${Math.round(progress * 100)}%` }}
                 />
               </div>
@@ -442,18 +442,18 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
 
       </div>
 
-      <aside className="hidden w-[320px] shrink-0 flex-col self-stretch rounded-2xl border border-zinc-800 bg-zinc-950 p-4 md:flex">
+      <aside className="hidden w-[320px] shrink-0 flex-col self-stretch rounded-[4px] border border-[#38444d] bg-[#192734] p-4 md:flex">
         <div className="flex items-center gap-2 text-sm">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-2 py-1 font-medium text-zinc-200">
+          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#38444d] bg-[#22303c] px-2 py-1 font-medium text-[#f7f9f9]">
             <BookIcon />
             {mode === "practice" ? "Learn" : "Train"}
           </span>
-          <span className="truncate text-zinc-300">{deck.name}</span>
-          <span className="ml-auto text-zinc-500">#{stepNumber(step.id)}</span>
+          <span className="truncate text-[#cfd9de]">{deck.name}</span>
+          <span className="ml-auto text-[#8899a6]">#{stepNumber(step.id)}</span>
         </div>
-        <div className="mt-2 flex items-center justify-between text-xs text-zinc-400">
+        <div className="mt-2 flex items-center justify-between text-xs text-[#8899a6]">
           <span className="truncate font-medium">{current.lineName}</span>
-          <span className="ml-2 shrink-0 rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">
+          <span className="ml-2 shrink-0 rounded-[3px] border border-[#38444d] bg-[#15202b] px-1.5 py-0.5 font-mono text-[11px] text-[#cfd9de]">
             {engineEval
               ? `${formatEvalLabel(engineEval)} · d${engineEval.depth}`
               : "Eval…"}
@@ -463,11 +463,11 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
         <div className="mt-4 flex-1">{lesson}
 
           {phase === "autoplay" && (
-            <p className="mt-4 text-sm text-zinc-500">Opponent is replying…</p>
+            <p className="mt-4 text-sm text-[#8899a6]">Opponent is replying…</p>
           )}
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-3 text-zinc-400">
+        <div className="mt-4 flex items-center justify-between border-t border-[#38444d] pt-3 text-[#8899a6]">
           <button
             type="button"
             onClick={() =>
@@ -475,7 +475,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
                 currentMode === "practice" ? "train" : "practice",
               )
             }
-            className="rounded-lg p-2 hover:bg-zinc-900 hover:text-white"
+            className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9]"
             aria-label={mode === "practice" ? "Switch to train" : "Switch to learn"}
             title={mode === "practice" ? "Train" : "Learn"}
           >
@@ -484,7 +484,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           <button
             type="button"
             onClick={() => setHint((value) => !value)}
-            className={`rounded-lg p-2 hover:bg-zinc-900 hover:text-white ${hint ? "text-amber-300" : ""}`}
+            className={`rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] ${hint ? "text-[#1d9bf0]" : ""}`}
             aria-label="Hint"
             title="Hint"
           >
@@ -495,7 +495,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
               type="button"
               onClick={goBack}
               disabled={completed.length === 0 || phase === "autoplay"}
-              className="rounded-lg p-2 hover:bg-zinc-900 hover:text-white disabled:opacity-30"
+              className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
               aria-label="Previous move"
             >
               <Chevron direction="left" />
@@ -504,7 +504,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
               type="button"
               onClick={goForward}
               disabled={phase === "autoplay"}
-              className="rounded-lg p-2 hover:bg-zinc-900 hover:text-white disabled:opacity-30"
+              className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
               aria-label="Next move"
             >
               <Chevron direction="right" />
@@ -526,29 +526,29 @@ function StudyFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-30 flex flex-col bg-black text-zinc-100">
-      <header className="hidden items-center gap-4 px-4 py-3 sm:px-6 md:flex">
-        <Link to="/repeat" className="flex shrink-0 items-center gap-2 font-semibold">
+    <div className="fixed inset-0 z-30 flex flex-col bg-[#15202b] text-[#f7f9f9]">
+      <header className="hidden items-center gap-4 border-b border-[#38444d] bg-[#192734] px-4 py-3 sm:px-6 md:flex">
+        <Link to="/repeat" className="flex shrink-0 items-center gap-2 font-semibold text-[#f7f9f9] hover:text-[#1d9bf0]">
           <span className="text-lg" aria-hidden>
             ♟
           </span>
           chessrepeats
         </Link>
-        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-zinc-800">
+        <div className="h-2.5 flex-1 overflow-hidden rounded-[2px] bg-[#22303c]">
           <div
-            className="h-full rounded-full bg-[#7c4dff] transition-all"
+            className="h-full bg-[#1d9bf0] transition-all"
             style={{ width: `${Math.round(progress * 100)}%` }}
           />
         </div>
         <Link
           to={`/repeat/decks/${deckSlug}`}
-          className="hidden rounded-full border border-zinc-600 px-4 py-1.5 text-sm sm:inline"
+          className="hidden rounded-[4px] border border-[#38444d] bg-[#22303c] px-4 py-1.5 text-sm text-[#f7f9f9] hover:border-[#1d9bf0] sm:inline"
         >
           Decks
         </Link>
         <Link
           to="/repeat/settings"
-          className="rounded-lg p-2 text-zinc-400 hover:text-white"
+          className="rounded-[4px] p-2 text-[#8899a6] hover:bg-[#22303c] hover:text-[#f7f9f9]"
           aria-label="Settings"
         >
           <GearIcon />

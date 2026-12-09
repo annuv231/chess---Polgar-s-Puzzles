@@ -6,30 +6,30 @@ export function SiteHeader() {
   if (pathname.startsWith("/repeat/study")) return null;
 
   return (
-    <header className="border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+    <header className="border-b border-[#38444d] bg-[#15202b]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link
           to="/repeat"
-          className="text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-50"
+          className="text-lg font-semibold tracking-tight text-[#f7f9f9] hover:text-[#1d9bf0]"
         >
           chessrepeats
         </Link>
-        <nav className="flex items-center gap-4 text-sm font-medium">
+        <nav className="flex items-center gap-5 text-sm font-medium">
           <Link
             to="/"
-            className="text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+            className="text-[#8899a6] hover:text-[#f7f9f9]"
           >
             Home
           </Link>
           <Link
             to="/repeat"
-            className="text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+            className="text-[#8899a6] hover:text-[#f7f9f9]"
           >
             Decks
           </Link>
           <Link
             to="/repeat/settings"
-            className="text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+            className="text-[#8899a6] hover:text-[#f7f9f9]"
           >
             Settings
           </Link>

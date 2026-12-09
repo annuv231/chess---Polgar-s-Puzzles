@@ -22,37 +22,44 @@ export function DeckCard({ deck, stats, completedLines }: DeckCardProps) {
           ? `${stats.new} new`
           : "Caught up";
 
+  const sideBadgeClass =
+    deck.color === "w"
+      ? "border border-[#cfd9de] bg-white text-black"
+      : "border border-[#38444d] bg-black text-white";
+
   return (
     <Link
       to={`/repeat/decks/${deck.slug}`}
-      className="flex flex-col rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-amber-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-900 dark:hover:border-amber-700"
+      className="flex flex-col rounded-[4px] border border-[#38444d] bg-[#192734] p-5 transition hover:border-[#1d9bf0] hover:bg-[#1e2d3c]"
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
         {deck.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium capitalize text-stone-600 dark:bg-stone-800 dark:text-stone-300"
+            className="rounded-[3px] border border-[#38444d] bg-[#22303c] px-2 py-0.5 text-xs font-medium capitalize text-[#8899a6]"
           >
             {tag}
           </span>
         ))}
-        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <span
+          className={`rounded-[3px] px-2 py-0.5 text-xs font-semibold ${sideBadgeClass}`}
+        >
           {side}
         </span>
       </div>
-      <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-50">
+      <h2 className="text-lg font-semibold text-[#f7f9f9]">
         {deck.name}
       </h2>
-      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+      <p className="mt-1 text-sm text-[#8899a6]">
         {deck.lines.length} {deck.lines.length === 1 ? "line" : "lines"}
         {" · "}
-        <span className={completedLines > 0 ? "font-medium text-green-600" : ""}>
+        <span className={completedLines > 0 ? "font-medium text-[#00ba7c]" : ""}>
           {dueLabel}
         </span>
       </p>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
+      <div className="mt-4 h-1.5 overflow-hidden rounded-[2px] bg-[#22303c]">
         <div
-          className={`h-full rounded-full transition-all ${allLinesDone ? "bg-green-600" : "bg-amber-500"}`}
+          className={`h-full transition-all ${allLinesDone ? "bg-[#00ba7c]" : "bg-[#1d9bf0]"}`}
           style={{
             width: `${stats.total ? Math.round((stats.learned / stats.total) * 100) : 0}%`,
           }}
