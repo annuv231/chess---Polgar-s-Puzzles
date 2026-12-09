@@ -7,7 +7,7 @@ import {
   useEngineEval,
 } from "@repeat/lib/chess/engineEval";
 import { EvalBar } from "@repeat/components/EvalBar";
-import { Chess } from "chess.js";
+import { Chess, type Square } from "chess.js";
 import { Link } from "react-router-dom";
 import {
   Rating,
@@ -99,8 +99,13 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const [fen, setFen] = useState(step?.fenBefore ?? "");
   const fenRef = useRef(fen);
   const [phase, setPhase] = useState<Phase>(step ? "input" : "done");
-  const engineEval = useEngineEval(phase === "done" ? "" : fen);
+  const engineEval = useEngineEval(fen);
   const [wrongSquare, setWrongSquare] = useState<string | null>(null);
+  const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
+  const [sandboxHistory, setSandboxHistory] = useState<string[]>([]);
+  const [lastLineName, setLastLineName] = useState(
+    current?.lineName ?? deck.lines[0]?.name ?? deck.name,
+  );
   const [hint, setHint] = useState(false);
   const [completed, setCompleted] = useState<QueuedStep[]>([]);
   const [sessionTotal, setSessionTotal] = useState(() =>
@@ -119,6 +124,8 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     queueRef.current = nextQueue;
     setQueue(nextQueue);
     setWrongSquare(null);
+    setSelectedSquare(null);
+    setSandboxHistory([]);
     setHint(false);
     const next = nextQueue[0];
     const nextStep = next ? findStep(deck, next.stepId) : undefined;
@@ -133,6 +140,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       setPhase("done");
       return;
     }
+    setLastLineName(next.lineName);
     fenRef.current = nextStep.fenBefore;
     setFen(nextStep.fenBefore);
     setPhase("input");
@@ -159,15 +167,31 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     timers.current.push(id);
   };
 
-  const onPieceDrop = useCallback(
-    ({
-      sourceSquare,
-      targetSquare,
-    }: {
-      sourceSquare: string;
-      targetSquare: string | null;
-    }) => {
-      if (phase !== "input" || !step || !targetSquare) return false;
+  const isExplore = (phase === "done" || !step || !current) && Boolean(fen);
+
+  const attemptPlayerMove = useCallback(
+    (sourceSquare: string, targetSquare: string) => {
+      setSelectedSquare(null);
+      if (isExplore) {
+        const chess = new Chess(fen);
+        const promo =
+          targetSquare[1] === "8" || targetSquare[1] === "1" ? "q" : undefined;
+        try {
+          const played = chess.move({
+            from: sourceSquare as Square,
+            to: targetSquare as Square,
+            promotion: promo,
+          });
+          if (!played) return false;
+          setSandboxHistory((prev) => [...prev, fen]);
+          setPosition(chess.fen());
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      if (phase !== "input" || !step) return false;
 
       const promo =
         targetSquare[1] === "8" || targetSquare[1] === "1" ? "q" : undefined;
@@ -230,8 +254,119 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       });
       return true;
     },
-    [advanceQueue, fen, phase, step, store],
+    [advanceQueue, fen, isExplore, phase, step, store],
   );
+
+  const onPieceDrop = useCallback(
+    ({
+      sourceSquare,
+      targetSquare,
+    }: {
+      sourceSquare: string;
+      targetSquare: string | null;
+    }) => {
+      if (!targetSquare) return false;
+      return attemptPlayerMove(sourceSquare, targetSquare);
+    },
+    [attemptPlayerMove],
+  );
+
+  const legalTargets = useMemo(() => {
+    const map = new Map<string, boolean>();
+    if ((phase !== "input" && !isExplore) || !selectedSquare || !fen) return map;
+    const chess = new Chess(fen);
+    const activeTurn = isExplore ? chess.turn() : deck.color;
+    if (chess.turn() !== activeTurn) return map;
+    const piece = chess.get(selectedSquare as Square);
+    if (!piece || piece.color !== activeTurn) return map;
+    for (const move of chess.moves({
+      square: selectedSquare as Square,
+      verbose: true,
+    })) {
+      const isCapture = move.flags.includes("c") || move.flags.includes("e");
+      map.set(move.to, isCapture);
+    }
+    return map;
+  }, [deck.color, fen, isExplore, phase, selectedSquare]);
+
+  const onSquareClick = useCallback(
+    ({ square }: { square: string }) => {
+      if ((phase !== "input" && !isExplore) || (!step && !isExplore)) return;
+      const chess = new Chess(fen);
+      const activeTurn = isExplore ? chess.turn() : deck.color;
+      if (chess.turn() !== activeTurn) return;
+
+      if (selectedSquare) {
+        if (selectedSquare === square) {
+          setSelectedSquare(null);
+          return;
+        }
+        if (legalTargets.has(square)) {
+          attemptPlayerMove(selectedSquare, square);
+          return;
+        }
+      }
+
+      const piece = chess.get(square as Square);
+      if (piece && piece.color === activeTurn) {
+        setSelectedSquare(square);
+      } else {
+        setSelectedSquare(null);
+      }
+    },
+    [
+      attemptPlayerMove,
+      deck.color,
+      fen,
+      isExplore,
+      legalTargets,
+      phase,
+      selectedSquare,
+      step,
+    ],
+  );
+
+  const canDragPiece = useCallback(
+    ({ square }: { square: string | null }) => {
+      if ((phase !== "input" && !isExplore) || !square) return false;
+      const chess = new Chess(fen);
+      const activeTurn = isExplore ? chess.turn() : deck.color;
+      if (chess.turn() !== activeTurn) return false;
+      const piece = chess.get(square as Square);
+      return Boolean(piece && piece.color === activeTurn);
+    },
+    [deck.color, fen, isExplore, phase],
+  );
+
+  const onPieceDrag = useCallback(
+    ({ square }: { square: string | null }) => {
+      if ((phase !== "input" && !isExplore) || !square) return;
+      const chess = new Chess(fen);
+      const activeTurn = isExplore ? chess.turn() : deck.color;
+      if (chess.turn() !== activeTurn) return;
+      const piece = chess.get(square as Square);
+      if (piece && piece.color === activeTurn) {
+        setSelectedSquare(square);
+      }
+    },
+    [deck.color, fen, isExplore, phase],
+  );
+
+  const undoSandboxMove = () => {
+    const prevFen = sandboxHistory.at(-1);
+    if (!prevFen) return;
+    setSandboxHistory((prev) => prev.slice(0, -1));
+    setSelectedSquare(null);
+    setPosition(prevFen);
+  };
+
+  const resetSandboxPosition = () => {
+    const initialDoneFen = sandboxHistory[0];
+    if (!initialDoneFen) return;
+    setSandboxHistory([]);
+    setSelectedSquare(null);
+    setPosition(initialDoneFen);
+  };
 
   const playAgain = () => {
     const nextQueue = buildStudyQueue(deck, store, lineId);
@@ -264,8 +399,11 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     () => ({
       position: fen,
       boardOrientation,
-      allowDragging: phase === "input",
+      allowDragging: phase === "input" || isExplore,
+      canDragPiece,
+      onPieceDrag,
       onPieceDrop,
+      onSquareClick,
       showNotation: true,
       lightSquareStyle: { backgroundColor: "#f0d9b5" },
       darkSquareStyle: { backgroundColor: "#b58863" },
@@ -275,61 +413,119 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       }: {
         square: string;
         children?: React.ReactNode;
-      }) => (
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "100%",
-            backgroundColor:
-              square === hintFrom ? "rgba(255, 214, 74, 0.85)" : undefined,
-          }}
-        >
-          {children}
-          {square === wrongSquare && (
-            <div
-              style={{
-                position: "absolute",
-                top: "8%",
-                right: "8%",
-                width: "34%",
-                aspectRatio: "1",
-                zIndex: 5,
-                pointerEvents: "none",
-              }}
-            >
-              <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden>
-                <rect width="24" height="24" rx="5" fill="#d32f2f" />
-                <path
-                  d="M7 7 L17 17 M17 7 L7 17"
-                  stroke="white"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
+      }) => {
+        const isSelected =
+          (phase === "input" || isExplore) && square === selectedSquare;
+        const captureFlag = legalTargets.get(square);
+
+        return (
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              height: "100%",
+              backgroundColor:
+                square === hintFrom
+                  ? "rgba(255, 214, 74, 0.85)"
+                  : isSelected
+                    ? "rgba(255, 255, 0, 0.45)"
+                    : undefined,
+            }}
+          >
+            {children}
+            {captureFlag === false && (
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                  zIndex: 4,
+                }}
+              >
+                <div
+                  style={{
+                    width: "30%",
+                    height: "30%",
+                    borderRadius: "9999px",
+                    backgroundColor: "rgba(0, 0, 0, 0.22)",
+                  }}
                 />
-              </svg>
-            </div>
-          )}
-        </div>
-      ),
+              </div>
+            )}
+            {captureFlag === true && (
+              <div
+                style={{
+                  position: "absolute",
+                  inset: "6%",
+                  borderRadius: "9999px",
+                  border: "4px solid rgba(0, 0, 0, 0.22)",
+                  boxSizing: "border-box",
+                  pointerEvents: "none",
+                  zIndex: 4,
+                }}
+              />
+            )}
+            {square === wrongSquare && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "8%",
+                  right: "8%",
+                  width: "34%",
+                  aspectRatio: "1",
+                  zIndex: 5,
+                  pointerEvents: "none",
+                }}
+              >
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden>
+                  <rect width="24" height="24" rx="5" fill="#d32f2f" />
+                  <path
+                    d="M7 7 L17 17 M17 7 L7 17"
+                    stroke="white"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            )}
+          </div>
+        );
+      },
     }),
-    [boardOrientation, fen, hintFrom, onPieceDrop, phase, wrongSquare],
+    [
+      boardOrientation,
+      canDragPiece,
+      fen,
+      hintFrom,
+      isExplore,
+      legalTargets,
+      onPieceDrag,
+      onPieceDrop,
+      onSquareClick,
+      phase,
+      selectedSquare,
+      wrongSquare,
+    ],
   );
 
-  const progress = Math.min(
-    1,
-    completed.length / sessionTotal,
-  );
+  const isDone = phase === "done" || !step || !current;
+  const progress = isDone
+    ? 1
+    : Math.min(1, completed.length / sessionTotal);
   const showLesson = mode === "practice" || hint;
+  const moreLeft = buildStudyQueue(deck, store, lineId).length > 0;
+  const currentIndex = lineId
+    ? deck.lines.findIndex((entry) => entry.id === lineId)
+    : -1;
+  const nextLine =
+    currentIndex >= 0 && currentIndex + 1 < deck.lines.length
+      ? deck.lines[currentIndex + 1]
+      : undefined;
 
-  if (phase === "done" || !step || !current) {
-    const moreLeft = buildStudyQueue(deck, store, lineId).length > 0;
-    const currentIndex = lineId
-      ? deck.lines.findIndex((entry) => entry.id === lineId)
-      : -1;
-    const nextLine =
-      currentIndex >= 0 && currentIndex + 1 < deck.lines.length
-        ? deck.lines[currentIndex + 1]
-        : undefined;
+  if (isDone && !fen) {
     return (
       <StudyFrame progress={1} deckSlug={deck.slug}>
         <div className="flex h-full flex-1 items-center justify-center">
@@ -379,7 +575,70 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     );
   }
 
-  const lesson = showLesson ? (
+  const exploreTurn = fen.split(" ")[1] === "b" ? "Black" : "White";
+
+  const completionPanel = (
+    <div className="rounded-[4px] border border-[#00ba7c]/50 bg-[#22303c] px-4 py-3 text-[#f7f9f9]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-semibold text-[#00ba7c]">
+          {lineId ? "Line complete" : "Session complete"}
+        </span>
+        <span className="rounded-[3px] border border-[#38444d] bg-[#15202b] px-2 py-0.5 text-[11px] font-medium text-[#cfd9de]">
+          {exploreTurn} to move
+        </span>
+      </div>
+      <p className="mt-1.5 text-xs leading-5 text-[#8899a6]">
+        Explore freely on the board for both White and Black.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {sandboxHistory.length > 0 && (
+          <>
+            <button
+              type="button"
+              onClick={undoSandboxMove}
+              className="rounded-[4px] border border-[#38444d] bg-[#192734] px-2.5 py-1.5 text-xs font-medium text-[#f7f9f9] hover:border-[#1d9bf0]"
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              onClick={resetSandboxPosition}
+              className="rounded-[4px] border border-[#38444d] bg-[#192734] px-2.5 py-1.5 text-xs font-medium text-[#f7f9f9] hover:border-[#1d9bf0]"
+            >
+              Reset end
+            </button>
+          </>
+        )}
+        {nextLine && (
+          <Link
+            to={`/repeat/study/${deck.slug}?mode=${mode}&line=${nextLine.id}`}
+            className="rounded-[4px] bg-[#1d9bf0] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1a8cd8]"
+          >
+            Next line
+          </Link>
+        )}
+        {(lineId || moreLeft) && (
+          <button
+            type="button"
+            onClick={playAgain}
+            className="rounded-[4px] border border-[#38444d] bg-[#192734] px-2.5 py-1.5 text-xs font-medium text-[#f7f9f9] hover:border-[#1d9bf0]"
+          >
+            {lineId ? "Play again" : "Next moves"}
+          </button>
+        )}
+        <Link
+          to={`/repeat/decks/${deck.slug}`}
+          className="rounded-[4px] border border-[#38444d] bg-[#192734] px-2.5 py-1.5 text-xs font-medium text-[#f7f9f9] hover:border-[#1d9bf0]"
+        >
+          Back to deck
+        </Link>
+      </div>
+    </div>
+  );
+
+  const lesson = isExplore ? (
+    completionPanel
+  ) : showLesson && step ? (
     <div className="rounded-[4px] border border-[#38444d] bg-[#22303c] px-4 py-3 text-[#f7f9f9]">
       <div className="flex items-center gap-2">
         <span className="rounded-[3px] bg-[#1d9bf0] px-2 py-0.5 font-mono text-sm font-bold text-white">
@@ -399,19 +658,26 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     </p>
   );
 
+  const activeLineName = current?.lineName ?? lastLineName;
+  const activeStepBadge = isExplore
+    ? "Done"
+    : step
+      ? `#${stepNumber(step.id)}`
+      : "";
+
   return (
     <StudyFrame progress={progress} deckSlug={deck.slug}>
       <div className="flex min-h-0 w-full flex-1 flex-col md:contents">
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto md:contents">
-          <div className="flex flex-col gap-3 md:hidden">
+        <div className="flex min-h-0 flex-1 flex-col justify-between gap-2.5 md:contents">
+          <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto md:hidden">
             <div className="flex items-center gap-2 px-1 text-sm">
               <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#f7f9f9]">
                 <BookIcon />
                 {mode === "practice" ? "Learn" : "Train"}
               </span>
-              <span className="truncate text-[#cfd9de]">{current.lineName}</span>
+              <span className="truncate text-[#cfd9de]">{activeLineName}</span>
               <span className="ml-auto shrink-0 text-[#8899a6]">
-                #{stepNumber(step.id)}
+                {activeStepBadge}
               </span>
             </div>
             <div className="flex items-center gap-3 px-1">
@@ -432,9 +698,22 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             {lesson}
           </div>
 
-          <div className="mx-auto flex w-full max-w-[712px] shrink-0 items-stretch justify-center gap-2.5 md:w-[min(calc(72vh+34px),calc(100vw-420px))] md:min-w-[308px]">
-            <EvalBar score={engineEval} orientation={boardOrientation} />
-            <div className="aspect-square min-w-0 flex-1">
+          <div className="mx-auto flex w-full max-w-[680px] shrink-0 flex-col gap-2 md:w-[min(calc(72vh+34px),calc(100vw-420px))] md:min-w-[308px] md:flex-row md:items-stretch md:gap-2.5">
+            <div className="md:hidden">
+              <EvalBar
+                score={engineEval}
+                orientation={boardOrientation}
+                layout="horizontal"
+              />
+            </div>
+            <div className="hidden md:flex md:self-stretch">
+              <EvalBar
+                score={engineEval}
+                orientation={boardOrientation}
+                layout="vertical"
+              />
+            </div>
+            <div className="aspect-square w-full min-w-0 md:flex-1">
               <Chessboard options={chessboardOptions} />
             </div>
           </div>
@@ -449,10 +728,10 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             {mode === "practice" ? "Learn" : "Train"}
           </span>
           <span className="truncate text-[#cfd9de]">{deck.name}</span>
-          <span className="ml-auto text-[#8899a6]">#{stepNumber(step.id)}</span>
+          <span className="ml-auto text-[#8899a6]">{activeStepBadge}</span>
         </div>
         <div className="mt-2 flex items-center justify-between text-xs text-[#8899a6]">
-          <span className="truncate font-medium">{current.lineName}</span>
+          <span className="truncate font-medium">{activeLineName}</span>
           <span className="ml-2 shrink-0 rounded-[3px] border border-[#38444d] bg-[#15202b] px-1.5 py-0.5 font-mono text-[11px] text-[#cfd9de]">
             {engineEval
               ? `${formatEvalLabel(engineEval)} · d${engineEval.depth}`
@@ -484,7 +763,8 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           <button
             type="button"
             onClick={() => setHint((value) => !value)}
-            className={`rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] ${hint ? "text-[#1d9bf0]" : ""}`}
+            disabled={isExplore}
+            className={`rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30 ${hint ? "text-[#1d9bf0]" : ""}`}
             aria-label="Hint"
             title="Hint"
           >
@@ -503,7 +783,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             <button
               type="button"
               onClick={goForward}
-              disabled={phase === "autoplay"}
+              disabled={phase === "autoplay" || isExplore}
               className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
               aria-label="Next move"
             >
@@ -554,7 +834,7 @@ function StudyFrame({
           <GearIcon />
         </Link>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col items-stretch justify-start gap-3 overflow-hidden px-3 pb-1 pt-3 md:flex-row md:items-center md:justify-center md:gap-6 md:overflow-auto md:px-6 md:pb-4">
+      <div className="flex min-h-0 flex-1 flex-col items-stretch justify-between gap-3 overflow-hidden px-3 pb-3 pt-3 md:flex-row md:items-center md:justify-center md:gap-6 md:overflow-auto md:px-6 md:pb-4">
         {children}
       </div>
     </div>
