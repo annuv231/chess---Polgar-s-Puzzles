@@ -177,7 +177,7 @@ export function PuzzleBoard({
           onPlyChange?.(0)
           return
         }
-        playMoveSound(replyResult.move)
+        playMoveSound(replyResult.move, { isOpponent: true })
         setFen(replyResult.fen)
         setLastMove(reply)
         setFeedbackMove(null)

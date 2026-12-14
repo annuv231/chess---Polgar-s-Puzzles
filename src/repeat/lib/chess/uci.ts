@@ -27,7 +27,7 @@ export function isCorrectMove(
   targetSquare: string,
   promotion: string | undefined,
   acceptableUci: string[],
-): { ok: true; uci: string } | { ok: false } {
+): { ok: true; uci: string; move: Move } | { ok: false } {
   const chess = new Chess(fen);
   let move: Move | null = null;
   try {
@@ -42,7 +42,7 @@ export function isCorrectMove(
   if (!move) return { ok: false };
   const uci = moveToUci(move);
   if (acceptableUci.some((a) => a.toLowerCase() === uci)) {
-    return { ok: true, uci };
+    return { ok: true, uci, move };
   }
   return { ok: false };
 }

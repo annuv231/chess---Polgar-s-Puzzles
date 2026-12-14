@@ -1,7 +1,12 @@
 import { Chessboard } from "react-chessboard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Deck, Step } from "@repeat/types/deck";
-import { isCorrectMove, playUciSequence } from "@repeat/lib/chess/uci";
+import { applyUci, isCorrectMove, playUciSequence } from "@repeat/lib/chess/uci";
+import {
+  playMoveSound,
+  playStepSound,
+  unlockMoveSounds,
+} from "../../lib/chessSounds";
 import {
   formatEvalLabel,
   useEngineEval,
@@ -81,6 +86,16 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   };
 
   useEffect(() => () => clearTimers(), []);
+
+  useEffect(() => {
+    const unlock = () => unlockMoveSounds();
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
 
   const [store, setStore] = useState(() => {
     const enrolled = enrollDeck(loadProgress(), deck);
@@ -181,6 +196,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             promotion: promo,
           });
           if (!played) return false;
+          playMoveSound(played);
           setSandboxHistory((prev) => [...prev, fen]);
           setPosition(chess.fen());
           return true;
@@ -205,6 +221,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
         return false;
       }
 
+      playMoveSound(result.move);
       const nextStore = gradeStep(store, step.id, Rating.Good);
       setStore(nextStore);
       saveProgress(nextStore);
@@ -221,7 +238,14 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       replies.forEach((uci, idx) => {
         delay += 420;
         later(() => {
-          setPosition(playUciSequence(fenRef.current, [uci]));
+          const nextChess = new Chess(fenRef.current);
+          const replyMove = applyUci(nextChess, uci);
+          if (replyMove) {
+            playMoveSound(replyMove, { isOpponent: true });
+            setPosition(nextChess.fen());
+          } else {
+            setPosition(playUciSequence(fenRef.current, [uci]));
+          }
           if (idx === replies.length - 1) {
             later(() => advanceQueue(nextStore, false), 380);
           }
@@ -330,6 +354,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const undoSandboxMove = () => {
     const prevFen = sandboxHistory.at(-1);
     if (!prevFen) return;
+    playStepSound();
     setSandboxHistory((prev) => prev.slice(0, -1));
     setSelectedSquare(null);
     setPosition(prevFen);
@@ -338,6 +363,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const resetSandboxPosition = () => {
     const initialDoneFen = sandboxHistory[0];
     if (!initialDoneFen) return;
+    playStepSound();
     setSandboxHistory([]);
     setSelectedSquare(null);
     setPosition(initialDoneFen);
@@ -358,6 +384,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     }
     const previous = completed.at(-1);
     if (!previous) return;
+    playStepSound();
     setCompleted(completed.slice(0, -1));
     showStep([previous, ...queueRef.current]);
   };
@@ -366,6 +393,18 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     if (phase === "autoplay") return;
     const [head, ...rest] = queueRef.current;
     if (!head) return;
+    const headStep = findStep(deck, head.stepId);
+    const firstUci = headStep?.movesUci[0];
+    if (headStep && firstUci) {
+      const moved = applyUci(new Chess(headStep.fenBefore), firstUci);
+      if (moved) {
+        playMoveSound(moved);
+      } else {
+        playStepSound();
+      }
+    } else {
+      playStepSound();
+    }
     setCompleted((items) => [...items, head]);
     showStep(rest);
   };
