@@ -116,7 +116,9 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const [phase, setPhase] = useState<Phase>(step ? "input" : "done");
   const engineEval = useEngineEval(fen);
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
+  const [plyOffset, setPlyOffset] = useState(0);
   const [sandboxHistory, setSandboxHistory] = useState<string[]>([]);
+  const [sandboxRedo, setSandboxRedo] = useState<string[]>([]);
   const [lastLineName, setLastLineName] = useState(
     current?.lineName ?? deck.lines[0]?.name ?? deck.name,
   );
@@ -134,12 +136,14 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   const boardOrientation: "white" | "black" =
     deck.color === "w" ? "white" : "black";
 
-  const showStep = useCallback((nextQueue: QueuedStep[]) => {
+  const showStep = useCallback((nextQueue: QueuedStep[], nextPlyOffset = 0) => {
     queueRef.current = nextQueue;
     setQueue(nextQueue);
     setSelectedSquare(null);
     setSandboxHistory([]);
+    setSandboxRedo([]);
     setHint(false);
+    setPlyOffset(nextPlyOffset);
     const next = nextQueue[0];
     const nextStep = next ? findStep(deck, next.stepId) : undefined;
     if (!next || !nextStep) {
@@ -154,8 +158,16 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       return;
     }
     setLastLineName(next.lineName);
-    fenRef.current = nextStep.fenBefore;
-    setFen(nextStep.fenBefore);
+    const stepPlies = [
+      nextStep.movesUci[0],
+      ...nextStep.opponentReplies,
+    ].filter(Boolean);
+    const targetFen =
+      nextPlyOffset > 0
+        ? playUciSequence(nextStep.fenBefore, stepPlies.slice(0, nextPlyOffset))
+        : nextStep.fenBefore;
+    fenRef.current = targetFen;
+    setFen(targetFen);
     setPhase("input");
   }, [deck, lineId, mode]);
 
@@ -198,6 +210,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           if (!played) return false;
           playMoveSound(played);
           setSandboxHistory((prev) => [...prev, fen]);
+          setSandboxRedo([]);
           setPosition(chess.fen());
           return true;
         } catch {
@@ -205,7 +218,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
         }
       }
 
-      if (phase !== "input" || !step) return false;
+      if (phase !== "input" || plyOffset !== 0 || !step) return false;
 
       const promo =
         targetSquare[1] === "8" || targetSquare[1] === "1" ? "q" : undefined;
@@ -230,13 +243,13 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
 
       const replies = step.opponentReplies;
       if (replies.length === 0) {
-        later(() => advanceQueue(nextStore, false), 450);
+        later(() => advanceQueue(nextStore, false), 550);
         return true;
       }
 
       let delay = 0;
       replies.forEach((uci, idx) => {
-        delay += 420;
+        delay += 550;
         later(() => {
           const nextChess = new Chess(fenRef.current);
           const replyMove = applyUci(nextChess, uci);
@@ -247,13 +260,13 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             setPosition(playUciSequence(fenRef.current, [uci]));
           }
           if (idx === replies.length - 1) {
-            later(() => advanceQueue(nextStore, false), 380);
+            later(() => advanceQueue(nextStore, false), 550);
           }
         }, delay);
       });
       return true;
     },
-    [advanceQueue, fen, isExplore, phase, step, store],
+    [advanceQueue, fen, isExplore, phase, plyOffset, step, store],
   );
 
   const onPieceDrop = useCallback(
@@ -356,6 +369,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     if (!prevFen) return;
     playStepSound();
     setSandboxHistory((prev) => prev.slice(0, -1));
+    setSandboxRedo((prev) => [...prev, fen]);
     setSelectedSquare(null);
     setPosition(prevFen);
   };
@@ -365,6 +379,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     if (!initialDoneFen) return;
     playStepSound();
     setSandboxHistory([]);
+    setSandboxRedo([]);
     setSelectedSquare(null);
     setPosition(initialDoneFen);
   };
@@ -373,7 +388,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     const nextQueue = buildStudyQueue(deck, store, lineId);
     setCompleted([]);
     setSessionTotal(Math.max(nextQueue.length, 1));
-    showStep(nextQueue);
+    showStep(nextQueue, 0);
   };
 
   const goBack = () => {
@@ -382,35 +397,79 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       undoSandboxMove();
       return;
     }
+    if (!isExplore && plyOffset > 0 && step) {
+      const stepPlies = [step.movesUci[0], ...step.opponentReplies].filter(
+        Boolean,
+      );
+      const nextOffset = plyOffset - 1;
+      const targetFen =
+        nextOffset > 0
+          ? playUciSequence(step.fenBefore, stepPlies.slice(0, nextOffset))
+          : step.fenBefore;
+      playStepSound();
+      setSelectedSquare(null);
+      setHint(false);
+      setPlyOffset(nextOffset);
+      setPosition(targetFen);
+      return;
+    }
     const previous = completed.at(-1);
     if (!previous) return;
+    const prevStep = findStep(deck, previous.stepId);
+    const prevPlies = prevStep
+      ? [prevStep.movesUci[0], ...prevStep.opponentReplies].filter(Boolean)
+      : [];
+    const targetOffset = Math.max(0, prevPlies.length - 1);
     playStepSound();
     setCompleted(completed.slice(0, -1));
-    showStep([previous, ...queueRef.current]);
+    showStep([previous, ...queueRef.current], targetOffset);
   };
 
   const goForward = () => {
     if (phase === "autoplay") return;
+    if (isExplore) {
+      const redoFen = sandboxRedo.at(-1);
+      if (!redoFen) return;
+      playStepSound();
+      setSandboxRedo((prev) => prev.slice(0, -1));
+      setSandboxHistory((prev) => [...prev, fen]);
+      setSelectedSquare(null);
+      setPosition(redoFen);
+      return;
+    }
     const [head, ...rest] = queueRef.current;
     if (!head) return;
     const headStep = findStep(deck, head.stepId);
-    const firstUci = headStep?.movesUci[0];
-    if (headStep && firstUci) {
-      const moved = applyUci(new Chess(headStep.fenBefore), firstUci);
-      if (moved) {
-        playMoveSound(moved);
-      } else {
-        playStepSound();
-      }
+    const stepPlies = headStep
+      ? [headStep.movesUci[0], ...headStep.opponentReplies].filter(Boolean)
+      : [];
+    const nextUci = stepPlies[plyOffset];
+
+    const nextChess = new Chess(fen);
+    const moved = nextUci ? applyUci(nextChess, nextUci) : null;
+    if (moved) {
+      playMoveSound(moved, { isOpponent: plyOffset > 0 });
     } else {
       playStepSound();
     }
+
+    if (plyOffset + 1 < stepPlies.length && moved) {
+      setSelectedSquare(null);
+      setHint(false);
+      setPlyOffset(plyOffset + 1);
+      setPosition(nextChess.fen());
+      return;
+    }
+
+    if (rest.length === 0 && moved) {
+      setPosition(nextChess.fen());
+    }
     setCompleted((items) => [...items, head]);
-    showStep(rest);
+    showStep(rest, 0);
   };
 
   const hintFrom =
-    hint && phase === "input"
+    hint && phase === "input" && plyOffset === 0
       ? step?.movesUci[0]?.slice(0, 2)
       : undefined;
 
@@ -418,7 +477,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     () => ({
       position: fen,
       boardOrientation,
-      allowDragging: phase === "input" || isExplore,
+      allowDragging: (phase === "input" && plyOffset === 0) || isExplore,
       canDragPiece,
       onPieceDrag,
       onPieceDrop,
@@ -502,6 +561,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
       onPieceDrop,
       onSquareClick,
       phase,
+      plyOffset,
       selectedSquare,
     ],
   );
@@ -631,8 +691,32 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
     </div>
   );
 
+  const stepPlies = step
+    ? [step.movesUci[0], ...step.opponentReplies].filter(Boolean)
+    : [];
+  const upcomingReplyUci = plyOffset > 0 ? stepPlies[plyOffset] : undefined;
+  const upcomingReplySan = upcomingReplyUci
+    ? applyUci(new Chess(fen), upcomingReplyUci)?.san
+    : undefined;
+
   const lesson = isExplore ? (
     completionPanel
+  ) : upcomingReplySan ? (
+    <div className="rounded-[4px] border border-[#38444d] bg-[#22303c] px-4 py-3 text-[#f7f9f9]">
+      <div className="flex items-center gap-2">
+        <span className="rounded-[3px] border border-[#38444d] bg-[#15202b] px-2 py-0.5 font-mono text-sm font-bold text-[#cfd9de]">
+          {upcomingReplySan}
+        </span>
+        <p className="text-sm font-semibold text-[#f7f9f9]">
+          {showLesson
+            ? `Opponent: ${describeMove(upcomingReplySan).replace(/^Play /, "")}`
+            : "Opponent to move"}
+        </p>
+      </div>
+      <p className="mt-2 text-xs text-[#8899a6]">
+        Tap Forward to step to the next move, or Back to undo.
+      </p>
+    </div>
   ) : showLesson && step ? (
     <div className="rounded-[4px] border border-[#38444d] bg-[#22303c] px-4 py-3 text-[#f7f9f9]">
       <div className="flex items-center gap-2">
@@ -654,7 +738,11 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
   );
 
   const canGoBack =
-    (sandboxHistory.length > 0 || completed.length > 0) && phase !== "autoplay";
+    phase !== "autoplay" &&
+    (sandboxHistory.length > 0 || plyOffset > 0 || completed.length > 0);
+  const canGoForward =
+    phase !== "autoplay" &&
+    (isExplore ? sandboxRedo.length > 0 : queue.length > 0);
 
   const activeLineName = current?.lineName ?? lastLineName;
   const activeStepBadge = isExplore
@@ -734,7 +822,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           <button
             type="button"
             onClick={() => setHint((value) => !value)}
-            disabled={isExplore}
+            disabled={isExplore || plyOffset > 0}
             className={`flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30 ${hint ? "text-[#1d9bf0]" : ""}`}
             aria-label="Hint"
           >
@@ -754,7 +842,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           <button
             type="button"
             onClick={goForward}
-            disabled={phase === "autoplay" || isExplore}
+            disabled={!canGoForward}
             className="flex flex-col items-center gap-0.5 rounded-[4px] px-3 py-1 text-[11px] hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
             aria-label="Next move"
           >
@@ -807,7 +895,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
           <button
             type="button"
             onClick={() => setHint((value) => !value)}
-            disabled={isExplore}
+            disabled={isExplore || plyOffset > 0}
             className={`rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30 ${hint ? "text-[#1d9bf0]" : ""}`}
             aria-label="Hint"
             title="Hint"
@@ -827,7 +915,7 @@ function StudySessionLive({ deck, mode: initialMode, lineId }: StudySessionProps
             <button
               type="button"
               onClick={goForward}
-              disabled={phase === "autoplay" || isExplore}
+              disabled={!canGoForward}
               className="rounded-[4px] p-2 hover:bg-[#22303c] hover:text-[#f7f9f9] disabled:opacity-30"
               aria-label="Next move"
             >
